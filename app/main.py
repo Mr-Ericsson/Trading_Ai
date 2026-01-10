@@ -1,3 +1,251 @@
+import numpy as np
+
+
+# --- Strategy #1: SCALP S/R + Demand/Supply Rejection med trendfilter ---
+def analyze_strategy1(pack):
+    """
+    Kör Strategy #1 på ett analysis_pack (dict). Returnerar dict med:
+    signal, entry, sl, tp, confidence, reasons, debug
+    """
+    try:
+        meta = pack.get("meta", {})
+        candles = pack.get("market_data", {}).get("candles", [])
+        if not candles or len(candles) < 100:
+            return {"signal": "NO_TRADE", "reasons": ["För få candles"], "debug": {}}
+        # Extrahera OHLCV
+        closes = np.array([c["close"] for c in candles])
+        highs = np.array([c["high"] for c in candles])
+        lows = np.array([c["low"] for c in candles])
+        opens = np.array([c["open"] for c in candles])
+        volumes = (
+            np.array([c["volume"] for c in candles]) if "volume" in candles[0] else None
+        )
+        # Spread och meta
+        digits = meta.get("digits", 5)
+        point = meta.get("point", 0.00001)
+        spread_now = meta.get("spread_points_now", 10)
+        tf = meta.get("timeframe", "?")
+        instrument = meta.get("instrument", "?")
+
+        # --- Momentum ---
+        def ema(arr, n):
+            a = np.array(arr)
+            if len(a) < n:
+                return np.full_like(a, np.nan)
+            alpha = 2 / (n + 1)
+            out = np.zeros_like(a)
+            out[0] = a[0]
+            for i in range(1, len(a)):
+                out[i] = alpha * a[i] + (1 - alpha) * out[i - 1]
+            return out
+
+        ema50 = ema(closes, 50)
+        ema200 = ema(closes, 200)
+        atr14 = np.zeros_like(closes)
+        for i in range(14, len(closes)):
+            tr = np.max(
+                [
+                    highs[i] - lows[i],
+                    abs(highs[i] - closes[i - 1]),
+                    abs(lows[i] - closes[i - 1]),
+                ]
+            )
+            atr14[i] = (atr14[i - 1] * 13 + tr) / 14 if i > 14 else tr
+        # Momentum-veto
+        momentum = "NEUTRAL"
+        if ema50[-1] > ema200[-1] and closes[-1] > ema50[-1]:
+            # Slope check
+            slope = ema50[-1] - ema50[-21]
+            if abs(slope) > 0.1 * atr14[-1]:
+                momentum = "UP"
+        elif ema50[-1] < ema200[-1] and closes[-1] < ema50[-1]:
+            slope = ema50[-1] - ema50[-21]
+            if abs(slope) > 0.1 * atr14[-1]:
+                momentum = "DOWN"
+        debug = {
+            "ema50": float(ema50[-1]),
+            "ema200": float(ema200[-1]),
+            "slope": float(slope),
+            "atr14": float(atr14[-1]),
+            "momentum": momentum,
+        }
+        if momentum == "NEUTRAL":
+            return {
+                "signal": "NO_TRADE",
+                "reasons": ["Momentum NEUTRAL"],
+                "debug": debug,
+            }
+        # --- Pivots och zoner ---
+        N = 3
+        pivots_high = []
+        pivots_low = []
+        for i in range(N, len(closes) - N):
+            if highs[i] == max(highs[i - N : i + N + 1]):
+                pivots_high.append(i)
+            if lows[i] == min(lows[i - N : i + N + 1]):
+                pivots_low.append(i)
+        # Klustra pivots till zoner
+        zone_width = 0.25 * atr14[-1]
+
+        def cluster_pivots(pivot_idxs, arr):
+            pivots = sorted([(arr[i], i) for i in pivot_idxs], key=lambda x: x[0])
+            clusters = []
+            for price, idx in pivots:
+                found = False
+                for c in clusters:
+                    if abs(price - c["prices"][0]) <= zone_width:
+                        c["prices"].append(price)
+                        c["idxs"].append(idx)
+                        found = True
+                        break
+                if not found:
+                    clusters.append({"prices": [price], "idxs": [idx]})
+            zones = []
+            for c in clusters:
+                zones.append(
+                    {
+                        "low": min(c["prices"]),
+                        "high": max(c["prices"]),
+                        "strength": len(c["prices"]),
+                        "last_touch": max(c["idxs"]),
+                    }
+                )
+            return zones
+
+        support_zones = cluster_pivots(pivots_low, lows)
+        resistance_zones = cluster_pivots(pivots_high, highs)
+        # Rangordna och ta top 3-5
+        support_zones = sorted(
+            support_zones, key=lambda z: (-z["strength"], -z["last_touch"])
+        )[:5]
+        resistance_zones = sorted(
+            resistance_zones, key=lambda z: (-z["strength"], -z["last_touch"])
+        )[:5]
+        # --- Proximity ---
+        current_price = closes[-1]
+        atr = atr14[-1]
+        proximity_thresh = 0.2 * atr
+        # LONG: närmast stark support, SHORT: närmast stark resistance
+        if momentum == "UP":
+            zones = support_zones
+            zone_type = "support"
+        else:
+            zones = resistance_zones
+            zone_type = "resistance"
+        best_zone = None
+        min_dist = float("inf")
+        for z in zones:
+            if current_price < z["low"]:
+                dist = z["low"] - current_price
+            elif current_price > z["high"]:
+                dist = current_price - z["high"]
+            else:
+                dist = 0
+            if dist < min_dist:
+                min_dist = dist
+                best_zone = z
+        if best_zone is None or min_dist > proximity_thresh:
+            return {
+                "signal": "NO_TRADE",
+                "reasons": [f"Ingen zon nära priset ({zone_type})"],
+                "debug": debug,
+            }
+        # --- Rejection-trigger ---
+        # LONG: wick under zon_high, close > zon_high, wick >= 0.5*ATR*wick_k, body >= 0.2*ATR
+        # SHORT: wick över zon_low, close < zon_low, ...
+        wick_k = 0.4
+        trigger = False
+        entry = sl = tp = None
+        reasons = []
+        c1 = candles[-2]
+        c0 = candles[-1]
+        if momentum == "UP":
+            # Sopa zonen: low <= zon_high på någon av de två senaste
+            if c1["low"] <= best_zone["high"] or c0["low"] <= best_zone["high"]:
+                # Senaste close > zon_high
+                if c0["close"] > best_zone["high"]:
+                    wick = min(c0["open"], c0["close"]) - c0["low"]
+                    body = abs(c0["close"] - c0["open"])
+                    if wick >= 0.5 * atr * wick_k and body >= 0.2 * atr:
+                        trigger = True
+                        entry = c0["close"]
+                        buffer = max(spread_now * point * 2, 0.1 * atr)
+                        sl = best_zone["low"] - buffer
+                        risk = abs(entry - sl)
+                        if risk < 0.2 * atr or risk > 0.8 * atr:
+                            reasons.append("Risk utanför intervall")
+                            trigger = False
+                        else:
+                            tp = entry + risk
+        else:
+            # SHORT
+            if c1["high"] >= best_zone["low"] or c0["high"] >= best_zone["low"]:
+                if c0["close"] < best_zone["low"]:
+                    wick = c0["high"] - max(c0["open"], c0["close"])
+                    body = abs(c0["close"] - c0["open"])
+                    if wick >= 0.5 * atr * wick_k and body >= 0.2 * atr:
+                        trigger = True
+                        entry = c0["close"]
+                        buffer = max(spread_now * point * 2, 0.1 * atr)
+                        sl = best_zone["high"] + buffer
+                        risk = abs(entry - sl)
+                        if risk < 0.2 * atr or risk > 0.8 * atr:
+                            reasons.append("Risk utanför intervall")
+                            trigger = False
+                        else:
+                            tp = entry - risk
+        # --- Output ---
+        confidence = 50
+        if best_zone["strength"] >= 4:
+            confidence += 10
+        if trigger:
+            if momentum == "UP":
+                wick_val = min(c0["open"], c0["close"]) - c0["low"]
+            else:
+                wick_val = c0["high"] - max(c0["open"], c0["close"])
+            if wick_val >= 0.6 * atr:
+                confidence += 10
+            if abs(ema50[-1] - ema200[-1]) > 0.5 * atr:
+                confidence += 10
+            if abs(slope) < 0.2 * atr:
+                confidence -= 20
+        debug.update(
+            {
+                "zone": best_zone,
+                "trigger": trigger,
+                "entry": entry,
+                "sl": sl,
+                "tp": tp,
+                "risk": abs(entry - sl) if entry and sl else None,
+                "confidence": confidence,
+            }
+        )
+        if not trigger:
+            return {
+                "signal": "NO_TRADE",
+                "reasons": reasons or ["Ingen rejection-trigger"],
+                "debug": debug,
+            }
+        return {
+            "signal": "LONG" if momentum == "UP" else "SHORT",
+            "entry": entry,
+            "sl": sl,
+            "tp": tp,
+            "confidence": confidence,
+            "reasons": reasons or ["Alla villkor uppfyllda"],
+            "debug": debug,
+        }
+    except Exception as e:
+        import traceback
+
+        tb = traceback.format_exc()
+        return {
+            "signal": "NO_TRADE",
+            "reasons": [f"strategy_error: {e}", tb],
+            "debug": {"exception": str(e), "traceback": tb},
+        }
+
+
 import tkinter as tk
 from tkinter import ttk, scrolledtext
 import json
@@ -591,48 +839,104 @@ class AnalysisPage(tk.Frame):
         ui_frame = tk.Frame(self)
         ui_frame.pack(pady=5)
 
-        tk.Label(ui_frame, text="Trade style:").grid(row=0, column=0, padx=4, pady=4, sticky="e")
+        tk.Label(ui_frame, text="Trade style:").grid(
+            row=0, column=0, padx=4, pady=4, sticky="e"
+        )
         self.loader_style_var = tk.StringVar(value="SCALP")
-        style_combo = ttk.Combobox(ui_frame, textvariable=self.loader_style_var, values=["SCALP", "DAY", "SWING"], state="readonly", width=10)
+        style_combo = ttk.Combobox(
+            ui_frame,
+            textvariable=self.loader_style_var,
+            values=["SCALP", "DAY", "SWING"],
+            state="readonly",
+            width=10,
+        )
         style_combo.grid(row=0, column=1, padx=4, pady=4)
 
-        tk.Label(ui_frame, text="Timeframe:").grid(row=0, column=2, padx=4, pady=4, sticky="e")
+        tk.Label(ui_frame, text="Timeframe:").grid(
+            row=0, column=2, padx=4, pady=4, sticky="e"
+        )
         self.loader_tf_var = tk.StringVar(value="M15")
-        tf_combo = ttk.Combobox(ui_frame, textvariable=self.loader_tf_var, values=["M1", "M5", "M15", "M30", "H1", "H4", "D1"], state="readonly", width=10)
+        tf_combo = ttk.Combobox(
+            ui_frame,
+            textvariable=self.loader_tf_var,
+            values=["M1", "M5", "M15", "M30", "H1", "H4", "D1"],
+            state="readonly",
+            width=10,
+        )
         tf_combo.grid(row=0, column=3, padx=4, pady=4)
 
-        load_btn = ttk.Button(ui_frame, text="Ladda senaste export", command=self.load_latest_export)
+        load_btn = ttk.Button(
+            ui_frame, text="Ladda senaste export", command=self.load_latest_export
+        )
         load_btn.grid(row=0, column=4, padx=8, pady=4)
 
         # --- Resultattabell ---
-        self.result_table = ttk.Treeview(self, columns=("instrument","timeframe","trade_style","candle_count","meta_count","time_from","time_to","status"), show="headings", height=8)
-        for col, txt in zip(self.result_table["columns"], ["Instrument","Timeframe","Trade style","Candle count","Meta count","Time from","Time to","Status"]):
+        self.result_table = ttk.Treeview(
+            self,
+            columns=(
+                "instrument",
+                "timeframe",
+                "trade_style",
+                "candle_count",
+                "meta_count",
+                "time_from",
+                "time_to",
+                "status",
+            ),
+            show="headings",
+            height=8,
+        )
+        for col, txt in zip(
+            self.result_table["columns"],
+            [
+                "Instrument",
+                "Timeframe",
+                "Trade style",
+                "Candle count",
+                "Meta count",
+                "Time from",
+                "Time to",
+                "Status",
+            ],
+        ):
             self.result_table.heading(col, text=txt)
             self.result_table.column(col, width=100, anchor="center")
         self.result_table.pack(padx=10, pady=10, fill="x")
 
         self.loader_log = tk.Text(self, height=5, state="disabled", bg="#f8f8f8")
-        self.loader_log.pack(fill="x", padx=10, pady=(0,10))
+        self.loader_log.pack(fill="x", padx=10, pady=(0, 10))
 
-        ttk.Button(self, text="Tillbaka", command=lambda: controller.show_frame("StartPage")).pack(pady=10)
+        ttk.Button(
+            self, text="Tillbaka", command=lambda: controller.show_frame("StartPage")
+        ).pack(pady=10)
 
     def load_latest_export(self):
         import glob
+
         style = self.loader_style_var.get()
         tf = self.loader_tf_var.get()
-        export_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "exports"))
+        export_dir = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..", "exports")
+        )
         pattern = os.path.join(export_dir, f"export_index_{style}_{tf}_*.json")
         index_files = glob.glob(pattern)
         if not index_files:
             self._loader_log(f"Hittade ingen export_index för {style}/{tf}")
             self.result_table.delete(*self.result_table.get_children())
             return
+
         # Välj senaste på timestamp i filnamn
         def extract_ts(f):
             try:
-                return int(os.path.splitext(os.path.basename(f)).split("_")[-1].replace(".json","").replace("-",""))
+                return int(
+                    os.path.splitext(os.path.basename(f))
+                    .split("_")[-1]
+                    .replace(".json", "")
+                    .replace("-", "")
+                )
             except Exception:
                 return 0
+
         latest = max(index_files, key=os.path.getmtime)
         self._loader_log(f"Laddar indexfil: {os.path.basename(latest)}")
         try:
@@ -652,7 +956,7 @@ class AnalysisPage(tk.Frame):
                 with open(pack_path, "r", encoding="utf-8") as pf:
                     pack = json.load(pf)
                 meta = pack.get("meta", {})
-                candles = pack.get("market_data",{}).get("candles",[])
+                candles = pack.get("market_data", {}).get("candles", [])
                 meta_count = meta.get("candle_count", "?")
                 # Validering
                 if not meta or not isinstance(candles, list):
@@ -666,29 +970,140 @@ class AnalysisPage(tk.Frame):
                     err += 1
                 else:
                     ok += 1
-                loaded_packs.append({
-                    "instrument": meta.get("instrument","?"),
-                    "timeframe": meta.get("timeframe","?"),
-                    "trade_style": meta.get("trade_style","?"),
-                    "candle_count": len(candles),
-                    "meta_count": meta_count,
-                    "time_from": meta.get("time_range",{}).get("from",""),
-                    "time_to": meta.get("time_range",{}).get("to",""),
-                    "status": status
-                })
+                # --- Kör strategi ---
+                strat_result = None
+                try:
+                    strat_result = analyze_strategy1(pack)
+                except Exception as e:
+                    strat_result = {"signal": "ERROR", "reasons": [str(e)], "debug": {}}
+                # Lägg till i tabell
+                loaded_packs.append(
+                    {
+                        "instrument": meta.get("instrument", "?"),
+                        "timeframe": meta.get("timeframe", "?"),
+                        "trade_style": meta.get("trade_style", "?"),
+                        "candle_count": len(candles),
+                        "meta_count": meta_count,
+                        "time_from": meta.get("time_range", {}).get("from", ""),
+                        "time_to": meta.get("time_range", {}).get("to", ""),
+                        "status": status,
+                        "signal": strat_result.get("signal", "-"),
+                        "entry": strat_result.get("entry", "-"),
+                        "sl": strat_result.get("sl", "-"),
+                        "tp": strat_result.get("tp", "-"),
+                        "confidence": strat_result.get("confidence", "-"),
+                        "reasons": "; ".join(strat_result.get("reasons", [])),
+                    }
+                )
+                # Logga debug info
+                self._loader_log(
+                    f"{meta.get('instrument', '?')}: {strat_result.get('signal','-')} | {strat_result.get('reasons', [])}"
+                )
             except FileNotFoundError:
-                loaded_packs.append({"instrument":"?","timeframe":"?","trade_style":"?","candle_count":"?","meta_count":"?","time_from":"","time_to":"","status":"ERROR: fil saknas"})
+                loaded_packs.append(
+                    {
+                        "instrument": "?",
+                        "timeframe": "?",
+                        "trade_style": "?",
+                        "candle_count": "?",
+                        "meta_count": "?",
+                        "time_from": "",
+                        "time_to": "",
+                        "status": "ERROR: fil saknas",
+                        "signal": "-",
+                        "entry": "-",
+                        "sl": "-",
+                        "tp": "-",
+                        "confidence": "-",
+                        "reasons": "-",
+                    }
+                )
                 err += 1
             except Exception as e:
-                loaded_packs.append({"instrument":"?","timeframe":"?","trade_style":"?","candle_count":"?","meta_count":"?","time_from":"","time_to":"","status":f"ERROR: {e}"})
+                loaded_packs.append(
+                    {
+                        "instrument": "?",
+                        "timeframe": "?",
+                        "trade_style": "?",
+                        "candle_count": "?",
+                        "meta_count": "?",
+                        "time_from": "",
+                        "time_to": "",
+                        "status": f"ERROR: {e}",
+                        "signal": "-",
+                        "entry": "-",
+                        "sl": "-",
+                        "tp": "-",
+                        "confidence": "-",
+                        "reasons": "-",
+                    }
+                )
                 err += 1
+        # Visa i tabell (utöka kolumner om nödvändigt)
+        self.result_table["columns"] = (
+            "instrument",
+            "timeframe",
+            "trade_style",
+            "candle_count",
+            "meta_count",
+            "time_from",
+            "time_to",
+            "status",
+            "signal",
+            "entry",
+            "sl",
+            "tp",
+            "confidence",
+            "reasons",
+        )
+        for col, txt in zip(
+            self.result_table["columns"],
+            [
+                "Instrument",
+                "Timeframe",
+                "Trade style",
+                "Candle count",
+                "Meta count",
+                "Time from",
+                "Time to",
+                "Status",
+                "Signal",
+                "Entry",
+                "SL",
+                "TP",
+                "Confidence",
+                "Reasons",
+            ],
+        ):
+            self.result_table.heading(col, text=txt)
+            self.result_table.column(col, width=90, anchor="center")
+        self.result_table.delete(*self.result_table.get_children())
         for row in loaded_packs:
-            self.result_table.insert("", "end", values=(row["instrument"],row["timeframe"],row["trade_style"],row["candle_count"],row["meta_count"],row["time_from"],row["time_to"],row["status"]))
+            self.result_table.insert(
+                "",
+                "end",
+                values=(
+                    row["instrument"],
+                    row["timeframe"],
+                    row["trade_style"],
+                    row["candle_count"],
+                    row["meta_count"],
+                    row["time_from"],
+                    row["time_to"],
+                    row["status"],
+                    row["signal"],
+                    row["entry"],
+                    row["sl"],
+                    row["tp"],
+                    row["confidence"],
+                    row["reasons"],
+                ),
+            )
         self._loader_log(f"Laddade {ok} OK, {err} ERROR. ({len(loaded_packs)} packs)")
 
     def _loader_log(self, msg):
         self.loader_log.config(state="normal")
-        self.loader_log.insert("end", msg+"\n")
+        self.loader_log.insert("end", msg + "\n")
         self.loader_log.see("end")
         self.loader_log.config(state="disabled")
 
