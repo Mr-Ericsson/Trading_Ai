@@ -585,14 +585,112 @@ class AnalysisPage(tk.Frame):
         super().__init__(parent)
         self.controller = controller
         label = tk.Label(self, text="Analys inför Trading", font=("Arial", 18, "bold"))
-        label.pack(pady=40)
-        placeholder = tk.Label(
-            self, text="Kommer snart / Under utveckling", font=("Arial", 14)
-        )
-        placeholder.pack(pady=20)
-        ttk.Button(
-            self, text="Tillbaka", command=lambda: controller.show_frame("StartPage")
-        ).pack(pady=20)
+        label.pack(pady=10)
+
+        # --- Loader UI ---
+        ui_frame = tk.Frame(self)
+        ui_frame.pack(pady=5)
+
+        tk.Label(ui_frame, text="Trade style:").grid(row=0, column=0, padx=4, pady=4, sticky="e")
+        self.loader_style_var = tk.StringVar(value="SCALP")
+        style_combo = ttk.Combobox(ui_frame, textvariable=self.loader_style_var, values=["SCALP", "DAY", "SWING"], state="readonly", width=10)
+        style_combo.grid(row=0, column=1, padx=4, pady=4)
+
+        tk.Label(ui_frame, text="Timeframe:").grid(row=0, column=2, padx=4, pady=4, sticky="e")
+        self.loader_tf_var = tk.StringVar(value="M15")
+        tf_combo = ttk.Combobox(ui_frame, textvariable=self.loader_tf_var, values=["M1", "M5", "M15", "M30", "H1", "H4", "D1"], state="readonly", width=10)
+        tf_combo.grid(row=0, column=3, padx=4, pady=4)
+
+        load_btn = ttk.Button(ui_frame, text="Ladda senaste export", command=self.load_latest_export)
+        load_btn.grid(row=0, column=4, padx=8, pady=4)
+
+        # --- Resultattabell ---
+        self.result_table = ttk.Treeview(self, columns=("instrument","timeframe","trade_style","candle_count","meta_count","time_from","time_to","status"), show="headings", height=8)
+        for col, txt in zip(self.result_table["columns"], ["Instrument","Timeframe","Trade style","Candle count","Meta count","Time from","Time to","Status"]):
+            self.result_table.heading(col, text=txt)
+            self.result_table.column(col, width=100, anchor="center")
+        self.result_table.pack(padx=10, pady=10, fill="x")
+
+        self.loader_log = tk.Text(self, height=5, state="disabled", bg="#f8f8f8")
+        self.loader_log.pack(fill="x", padx=10, pady=(0,10))
+
+        ttk.Button(self, text="Tillbaka", command=lambda: controller.show_frame("StartPage")).pack(pady=10)
+
+    def load_latest_export(self):
+        import glob
+        style = self.loader_style_var.get()
+        tf = self.loader_tf_var.get()
+        export_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "exports"))
+        pattern = os.path.join(export_dir, f"export_index_{style}_{tf}_*.json")
+        index_files = glob.glob(pattern)
+        if not index_files:
+            self._loader_log(f"Hittade ingen export_index för {style}/{tf}")
+            self.result_table.delete(*self.result_table.get_children())
+            return
+        # Välj senaste på timestamp i filnamn
+        def extract_ts(f):
+            try:
+                return int(os.path.splitext(os.path.basename(f)).split("_")[-1].replace(".json","").replace("-",""))
+            except Exception:
+                return 0
+        latest = max(index_files, key=os.path.getmtime)
+        self._loader_log(f"Laddar indexfil: {os.path.basename(latest)}")
+        try:
+            with open(latest, "r", encoding="utf-8") as f:
+                pack_paths = json.load(f)
+        except Exception as e:
+            self._loader_log(f"Kunde inte läsa indexfil: {e}")
+            self.result_table.delete(*self.result_table.get_children())
+            return
+        loaded_packs = []
+        ok, err = 0, 0
+        self.result_table.delete(*self.result_table.get_children())
+        for pack_path in pack_paths:
+            status = "OK"
+            meta_count = "?"
+            try:
+                with open(pack_path, "r", encoding="utf-8") as pf:
+                    pack = json.load(pf)
+                meta = pack.get("meta", {})
+                candles = pack.get("market_data",{}).get("candles",[])
+                meta_count = meta.get("candle_count", "?")
+                # Validering
+                if not meta or not isinstance(candles, list):
+                    status = "ERROR: saknar meta/candles"
+                    err += 1
+                elif len(candles) == 0:
+                    status = "ERROR: 0 candles"
+                    err += 1
+                elif meta_count != len(candles):
+                    status = f"ERROR: meta.candle_count={meta_count} != len(candles)={len(candles)}"
+                    err += 1
+                else:
+                    ok += 1
+                loaded_packs.append({
+                    "instrument": meta.get("instrument","?"),
+                    "timeframe": meta.get("timeframe","?"),
+                    "trade_style": meta.get("trade_style","?"),
+                    "candle_count": len(candles),
+                    "meta_count": meta_count,
+                    "time_from": meta.get("time_range",{}).get("from",""),
+                    "time_to": meta.get("time_range",{}).get("to",""),
+                    "status": status
+                })
+            except FileNotFoundError:
+                loaded_packs.append({"instrument":"?","timeframe":"?","trade_style":"?","candle_count":"?","meta_count":"?","time_from":"","time_to":"","status":"ERROR: fil saknas"})
+                err += 1
+            except Exception as e:
+                loaded_packs.append({"instrument":"?","timeframe":"?","trade_style":"?","candle_count":"?","meta_count":"?","time_from":"","time_to":"","status":f"ERROR: {e}"})
+                err += 1
+        for row in loaded_packs:
+            self.result_table.insert("", "end", values=(row["instrument"],row["timeframe"],row["trade_style"],row["candle_count"],row["meta_count"],row["time_from"],row["time_to"],row["status"]))
+        self._loader_log(f"Laddade {ok} OK, {err} ERROR. ({len(loaded_packs)} packs)")
+
+    def _loader_log(self, msg):
+        self.loader_log.config(state="normal")
+        self.loader_log.insert("end", msg+"\n")
+        self.loader_log.see("end")
+        self.loader_log.config(state="disabled")
 
     def refresh_category_checkboxes(self):
         # Only update BooleanVars for category checkboxes, do not create or destroy widgets or call event handlers
