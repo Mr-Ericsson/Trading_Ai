@@ -910,526 +910,165 @@ class AnalysisPage(tk.Frame):
             self, text="Tillbaka", command=lambda: controller.show_frame("StartPage")
         ).pack(pady=10)
 
+        # Gör Include-checkboxar klickbara och kopplade till state
+        self.result_table.bind("<Button-1>", self._toggle_include_checkbox)
+
+        # Lägg till strategi-checkbox
+        strategy_frame = tk.Frame(self)
+        strategy_frame.pack(pady=5)
+        self.strategy_var = tk.BooleanVar(value=False)
+        strategy_checkbox = ttk.Checkbutton(
+            strategy_frame, text="Trend Rejection S/R", variable=self.strategy_var
+        )
+        strategy_checkbox.pack(side="left", padx=5)
+
+        # Lägg till trace för Include-checkboxar och strategi-checkbox
+        self.strategy_var.trace_add("write", self._update_analyze_button_state)
+        self.result_table.bind(
+            "<ButtonRelease-1>", lambda event: self._update_analyze_button_state()
+        )
+
+        # Lägg till "Kör analys"-knappen
+        self.analyze_btn = ttk.Button(
+            self, text="Kör analys", command=self.run_analysis, state="disabled"
+        )
+        self.analyze_btn.pack(pady=10)
+
+    def _toggle_include_checkbox(self, event):
+        # Hantera klick på Include-checkboxar
+        region = self.result_table.identify("region", event.x, event.y)
+        if region == "cell":
+            row_id = self.result_table.identify_row(event.y)
+            col_id = self.result_table.identify_column(event.x)
+            if col_id == "#8":  # Include-kolumnen
+                current_values = self.result_table.item(row_id, "values")
+                include_state = current_values[-1] == "✔"
+                new_values = list(current_values[:-1]) + ["✘" if include_state else "✔"]
+                self.result_table.item(row_id, values=new_values)
+
     def load_latest_export(self):
         import glob
 
-        style = self.loader_style_var.get()
-        tf = self.loader_tf_var.get()
         export_dir = os.path.abspath(
             os.path.join(os.path.dirname(__file__), "..", "exports")
         )
-        pattern = os.path.join(export_dir, f"export_index_{style}_{tf}_*.json")
+        pattern = os.path.join(export_dir, "export_index_*.json")
         index_files = glob.glob(pattern)
         if not index_files:
-            self._loader_log(f"Hittade ingen export_index för {style}/{tf}")
+            self.loader_log.config(state="normal")
+            self.loader_log.insert("end", "Hittade ingen export_index\n")
+            self.loader_log.see("end")
+            self.loader_log.config(state="disabled")
             self.result_table.delete(*self.result_table.get_children())
+            self.loaded_packs = {}  # Reset loaded_packs if no files are found
             return
 
         # Välj senaste på timestamp i filnamn
-        def extract_ts(f):
-            try:
-                return int(
-                    os.path.splitext(os.path.basename(f))
-                    .split("_")[-1]
-                    .replace(".json", "")
-                    .replace("-", "")
-                )
-            except Exception:
-                return 0
-
         latest = max(index_files, key=os.path.getmtime)
-        self._loader_log(f"Laddar indexfil: {os.path.basename(latest)}")
+        self.loader_log.config(state="normal")
+        self.loader_log.insert("end", f"Laddar indexfil: {os.path.basename(latest)}\n")
+        self.loader_log.see("end")
+        self.loader_log.config(state="disabled")
         try:
             with open(latest, "r", encoding="utf-8") as f:
                 pack_paths = json.load(f)
         except Exception as e:
-            self._loader_log(f"Kunde inte läsa indexfil: {e}")
+            self.loader_log.config(state="normal")
+            self.loader_log.insert("end", f"Kunde inte läsa indexfil: {e}\n")
+            self.loader_log.see("end")
+            self.loader_log.config(state="disabled")
             self.result_table.delete(*self.result_table.get_children())
+            self.loaded_packs = {}  # Reset loaded_packs on error
             return
-        loaded_packs = []
-        ok, err = 0, 0
+
+        self.loaded_packs = {}  # Initialize loaded_packs as a dict
         self.result_table.delete(*self.result_table.get_children())
         for pack_path in pack_paths:
             status = "OK"
-            meta_count = "?"
             try:
                 with open(pack_path, "r", encoding="utf-8") as pf:
                     pack = json.load(pf)
                 meta = pack.get("meta", {})
                 candles = pack.get("market_data", {}).get("candles", [])
-                meta_count = meta.get("candle_count", "?")
-                # Validering
+                instrument = meta.get("instrument", "?")
                 if not meta or not isinstance(candles, list):
                     status = "ERROR: saknar meta/candles"
-                    err += 1
                 elif len(candles) == 0:
                     status = "ERROR: 0 candles"
-                    err += 1
-                elif meta_count != len(candles):
-                    status = f"ERROR: meta.candle_count={meta_count} != len(candles)={len(candles)}"
-                    err += 1
-                else:
-                    ok += 1
-                # --- Kör strategi ---
-                strat_result = None
-                try:
-                    strat_result = analyze_strategy1(pack)
-                except Exception as e:
-                    strat_result = {"signal": "ERROR", "reasons": [str(e)], "debug": {}}
-                # Lägg till i tabell
-                loaded_packs.append(
-                    {
-                        "instrument": meta.get("instrument", "?"),
-                        "timeframe": meta.get("timeframe", "?"),
-                        "trade_style": meta.get("trade_style", "?"),
-                        "candle_count": len(candles),
-                        "meta_count": meta_count,
-                        "time_from": meta.get("time_range", {}).get("from", ""),
-                        "time_to": meta.get("time_range", {}).get("to", ""),
-                        "status": status,
-                        "signal": strat_result.get("signal", "-"),
-                        "entry": strat_result.get("entry", "-"),
-                        "sl": strat_result.get("sl", "-"),
-                        "tp": strat_result.get("tp", "-"),
-                        "confidence": strat_result.get("confidence", "-"),
-                        "reasons": "; ".join(strat_result.get("reasons", [])),
-                    }
+                self.loaded_packs[instrument] = pack  # Store pack data by instrument
+                self.result_table.insert(
+                    "",
+                    "end",
+                    values=(
+                        instrument,
+                        meta.get("timeframe", "?"),
+                        meta.get("trade_style", "?"),
+                        len(candles),
+                        meta.get("time_range", {}).get("from", ""),
+                        meta.get("time_range", {}).get("to", ""),
+                        status,
+                        "✔",
+                    ),
                 )
-                # Logga debug info
-                self._loader_log(
-                    f"{meta.get('instrument', '?')}: {strat_result.get('signal','-')} | {strat_result.get('reasons', [])}"
-                )
-            except FileNotFoundError:
-                loaded_packs.append(
-                    {
-                        "instrument": "?",
-                        "timeframe": "?",
-                        "trade_style": "?",
-                        "candle_count": "?",
-                        "meta_count": "?",
-                        "time_from": "",
-                        "time_to": "",
-                        "status": "ERROR: fil saknas",
-                        "signal": "-",
-                        "entry": "-",
-                        "sl": "-",
-                        "tp": "-",
-                        "confidence": "-",
-                        "reasons": "-",
-                    }
-                )
-                err += 1
             except Exception as e:
-                loaded_packs.append(
-                    {
-                        "instrument": "?",
-                        "timeframe": "?",
-                        "trade_style": "?",
-                        "candle_count": "?",
-                        "meta_count": "?",
-                        "time_from": "",
-                        "time_to": "",
-                        "status": f"ERROR: {e}",
-                        "signal": "-",
-                        "entry": "-",
-                        "sl": "-",
-                        "tp": "-",
-                        "confidence": "-",
-                        "reasons": "-",
-                    }
-                )
-                err += 1
-        # Visa i tabell (utöka kolumner om nödvändigt)
-        self.result_table["columns"] = (
-            "instrument",
-            "timeframe",
-            "trade_style",
-            "candle_count",
-            "meta_count",
-            "time_from",
-            "time_to",
-            "status",
-            "signal",
-            "entry",
-            "sl",
-            "tp",
-            "confidence",
-            "reasons",
-        )
-        for col, txt in zip(
-            self.result_table["columns"],
-            [
-                "Instrument",
-                "Timeframe",
-                "Trade style",
-                "Candle count",
-                "Meta count",
-                "Time from",
-                "Time to",
-                "Status",
-                "Signal",
-                "Entry",
-                "SL",
-                "TP",
-                "Confidence",
-                "Reasons",
-            ],
-        ):
-            self.result_table.heading(col, text=txt)
-            self.result_table.column(col, width=90, anchor="center")
-        self.result_table.delete(*self.result_table.get_children())
-        for row in loaded_packs:
-            self.result_table.insert(
-                "",
-                "end",
-                values=(
-                    row["instrument"],
-                    row["timeframe"],
-                    row["trade_style"],
-                    row["candle_count"],
-                    row["meta_count"],
-                    row["time_from"],
-                    row["time_to"],
-                    row["status"],
-                    row["signal"],
-                    row["entry"],
-                    row["sl"],
-                    row["tp"],
-                    row["confidence"],
-                    row["reasons"],
-                ),
-            )
-        self._loader_log(f"Laddade {ok} OK, {err} ERROR. ({len(loaded_packs)} packs)")
+                self.loader_log.config(state="normal")
+                self.loader_log.insert("end", f"Fel vid laddning av {pack_path}: {e}\n")
+                self.loader_log.see("end")
+                self.loader_log.config(state="disabled")
 
-    def _loader_log(self, msg):
+    def run_analysis(self):
+        # Läs valda packs och strategier
+        selected_packs = [
+            self.result_table.item(item, "values")[0]  # Instrument is the first column
+            for item in self.result_table.get_children()
+            if self.result_table.item(item, "values")[-1] == "✔"
+        ]
+
+        selected_strategies = []
+        if self.strategy_var.get():
+            selected_strategies.append("strategy1")
+
+        if not selected_packs or not selected_strategies:
+            self.loader_log.config(state="normal")
+            self.loader_log.insert("end", "Ingen analys kördes: inga packs eller strategier valda.\n")
+            self.loader_log.see("end")
+            self.loader_log.config(state="disabled")
+            return
+
         self.loader_log.config(state="normal")
-        self.loader_log.insert("end", msg + "\n")
+        self.loader_log.insert("end", f"Kör analys på {len(selected_packs)} packs med {len(selected_strategies)} strategier.\n")
         self.loader_log.see("end")
         self.loader_log.config(state="disabled")
 
-    def refresh_category_checkboxes(self):
-        # Only update BooleanVars for category checkboxes, do not create or destroy widgets or call event handlers
-        # Assume self.category_vars contains all category BooleanVars, created in __init__
-        cats = set()
-        for row in list_instruments(self.db_path):
-            if row[3]:
-                cats.add(row[3])
-        cats = sorted(cats)
-        for cat, var in self.category_vars.items():
-            var.set(cat in cats)
-
-    def import_mt5_symbols(self):
-        try:
-            count, categories = import_all_symbols_to_db(self.db_path)
-            self.log(
-                f"Imported {count} MT5 symbols. Categories: {', '.join(sorted(categories))}"
-            )
-            # Update category dropdown
-            cats = ["All"] + sorted([c for c in categories if c])
-            self.category_combo["values"] = cats
-            self.category_var.set("All")
-            self.show_instruments()
-        except Exception as e:
-            self.log(f"MT5 import failed: {e}")
-
-    def on_category_change(self, event=None):
-        self.show_instruments()
-
-    def show_instruments(self):
-        cat = self.category_var.get()
-        if cat == "All":
-            rows = list_instruments(self.db_path)
-        else:
-            rows = list_instruments(self.db_path, category=cat)
-        self.log(f"Instruments in category '{cat}': {len(rows)}")
-        for r in rows[:20]:
-            self.log(f"{r[0]} | {r[3]} | enabled={r[14]}")
-
-    def enable_selected_symbol(self):
-        symbol = self.instrument_var.get().strip().upper()
-        set_instrument_enabled(self.db_path, symbol, 1)
-        self.log(f"Enabled symbol: {symbol}")
-        self.show_instruments()
-
-    def disable_selected_symbol(self):
-        symbol = self.instrument_var.get().strip().upper()
-        set_instrument_enabled(self.db_path, symbol, 0)
-        self.log(f"Disabled symbol: {symbol}")
-        self.show_instruments()
-
-    def on_style_change(self, event=None):
-        style = (self.style_var.get() or "").upper()
-        if style in ("DAY", "SWING"):
-            self.day_close_entry.configure(state="normal")
-        else:
-            self.day_close_entry.configure(state="disabled")
-        # Auto-select categories by policy
-        self.refresh_category_checkboxes()
-        policy = DEFAULT_CATEGORY_POLICY.get(style, [])
-        for cat, var in self.category_vars.items():
-            var.set(cat in policy)
-        self.log(f"Auto-selected categories for {style}: {', '.join(policy)}")
-
-    def log(self, message):
-        self.log_box.config(state="normal")
-        self.log_box.insert(tk.END, message + "\n")
-        self.log_box.see(tk.END)
-        self.log_box.config(state="disabled")
-
-    def export_analysis(self):
-        timeframe_str = self.timeframe_var.get()
-        style = self.style_var.get()
-        close_time = self.day_close_var.get() if style == "DAY" else None
-        now_dt = datetime.now()
-        now = now_dt.strftime("%Y%m%d_%H%M%S")
-        export_dir = os.path.join(os.path.dirname(__file__), "..", "exports")
-        os.makedirs(export_dir, exist_ok=True)
-
-        # Map timeframe string to MT5 constant and candle count
-        tf_map = {
-            "M1": (mt5.TIMEFRAME_M1, 20000),
-            "M5": (mt5.TIMEFRAME_M5, 10000),
-            "M15": (mt5.TIMEFRAME_M15, 5000),
-            "M30": (mt5.TIMEFRAME_M30, 3000),
-            "H1": (mt5.TIMEFRAME_H1, 2000),
-            "H4": (mt5.TIMEFRAME_H4, 1000),
-            "D1": (mt5.TIMEFRAME_D1, 500),
-        }
-        tf_info = tf_map.get(timeframe_str)
-        mt5_timeframe, candle_count = tf_info if tf_info else (None, 0)
-
-        # --- Category selection source of truth ---
-        dropdown_val = (
-            self.category_var.get() if hasattr(self, "category_var") else "All"
-        )
-        selected_cats = self.get_selected_categories()
-        all_rows = list_instruments(self.db_path)
-        if self.single_instrument_var.get():
-            symbols = [self.instrument_var.get().strip().upper()]
-        else:
-            symbols = [row[0] for row in all_rows if row[3] in selected_cats]
-
-        self.log(f"category_dropdown={dropdown_val}")
-        self.log(f"selected_categories={selected_cats}")
-        self.log(f"symbols_count={len(symbols)}")
-        self.log(f"Exporting for {len(symbols)} symbol(s)...")
-        exported_files = []
-
-        for instrument in symbols:
-            candles = []
-            mt5_initialized = mt5.initialize()
-            if not mt5_initialized:
-                self.log(f"MT5 initialize failed: {mt5.last_error()}")
-                continue
-            else:
-                self.log(f"MT5 initialized successfully for {instrument}.")
-                if not mt5.symbol_select(instrument, True):
-                    self.log(f"Symbol select failed for {instrument}.")
-                    continue
-                self.log(
-                    f"Fetching candles using copy_rates_from_pos, count={candle_count}"
-                )
-                rates = mt5.copy_rates_from_pos(
-                    instrument, mt5_timeframe, 0, candle_count
-                )
-                if rates is None or len(rates) == 0:
-                    self.log(f"No rates returned for {instrument} {timeframe_str}.")
-                    continue
-                from datetime import datetime as dt
-
-                def get_field(rate, name, index):
-                    if isinstance(rate, dict):
-                        return rate.get(name)
-                    if (
-                        hasattr(rate, "__getitem__")
-                        and hasattr(rate, "dtype")
-                        and getattr(rate, "dtype", None)
-                        and getattr(rate.dtype, "names", None)
-                    ):
-                        try:
-                            return rate[name]
-                        except Exception:
-                            pass
-                    try:
-                        return rate[index]
-                    except Exception:
-                        return None
-
-                skipped = 0
-                first_time = None
-                last_time = None
-                candle_spreads = []
-                for rate in rates:
-                    t = get_field(rate, "time", 0)
-                    try:
-                        t = int(t)
-                    except Exception:
-                        skipped += 1
-                        continue
-                    if t is None or t <= 0:
-                        skipped += 1
-                        continue
-                    o = get_field(rate, "open", 1)
-                    h = get_field(rate, "high", 2)
-                    l = get_field(rate, "low", 3)
-                    c = get_field(rate, "close", 4)
-                    v = get_field(rate, "tick_volume", 5)
-                    if v is None:
-                        v = get_field(rate, "volume", 5)
-                    spread = get_field(rate, "spread", 6)
-                    real_volume = get_field(rate, "real_volume", 7)
-                    try:
-                        time_str = dt.fromtimestamp(t).isoformat()
-                    except Exception:
-                        skipped += 1
-                        continue
-                    try:
-                        o = round(float(o), 5)
-                        h = round(float(h), 5)
-                        l = round(float(l), 5)
-                        c = round(float(c), 5)
-                        v = int(v) if v is not None else 0
-                        spread = int(spread) if spread is not None else None
-                        real_volume = (
-                            int(real_volume) if real_volume is not None else None
-                        )
-                    except Exception:
-                        skipped += 1
-                        continue
-                    if first_time is None:
-                        first_time = time_str
-                    last_time = time_str
-                    candle = {
-                        "time": time_str,
-                        "open": o,
-                        "high": h,
-                        "low": l,
-                        "close": c,
-                        "volume": v,
-                    }
-                    if spread is not None:
-                        candle["spread"] = spread
-                    if real_volume is not None:
-                        candle["real_volume"] = real_volume
-                    candles.append(candle)
-                    candle_spreads.append(spread if spread is not None else 0)
-                candle_count = len(candles)
-                time_range = None
-                if candle_count > 0:
-                    time_range = {"from": first_time, "to": last_time}
-                    self.log(f"Time range: {first_time} -> {last_time}")
-                else:
-                    self.log(f"Time range: None")
-                self.log(f"Candles built: {candle_count}, skipped: {skipped}")
-
-                # --- Spread reporting ---
-                spread_all_zero = all((s == 0 or s is None) for s in candle_spreads)
-                spread_points_now = None
-                point = None
-                digits = None
-                spread_note = None
-                resolved_symbol = instrument
-                symbol_info = mt5.symbol_info(resolved_symbol)
-                if spread_all_zero:
-                    if symbol_info:
-                        spread_points_now = (
-                            symbol_info.spread
-                            if hasattr(symbol_info, "spread")
-                            else None
-                        )
-                        point = (
-                            symbol_info.point if hasattr(symbol_info, "point") else None
-                        )
-                        digits = (
-                            symbol_info.digits
-                            if hasattr(symbol_info, "digits")
-                            else None
-                        )
-                    spread_note = "Historical bar spread was unavailable (0). Using current spread_points_now as reference."
-                    self.log(
-                        f"spread_points_now: {spread_points_now}, point: {point}, digits: {digits}"
-                    )
-
-            meta = {
-                "created": now,
-                "instrument": instrument,
-                "timeframe": timeframe_str,
-                "trade_style": style,
-                "day_close_time": close_time,
-                "backdata_months": 3,
-                "candle_count": len(candles),
-                "time_range": time_range if "time_range" in locals() else None,
-            }
-            if "spread_all_zero" in locals() and spread_all_zero:
-                meta["spread_points_now"] = spread_points_now
-                meta["point"] = point
-                meta["digits"] = digits
-                meta["spread_note"] = spread_note
-            data = {
-                "meta": meta,
-                "request": {},
-                "market_data": {"source": "MT5", "candles": candles},
-                "news": {"items": []},
-            }
+        for instrument in selected_packs:
             try:
-                filename = f"analysis_pack_{instrument}_{timeframe_str}_{now}.json"
-                file_path = os.path.abspath(os.path.join(export_dir, filename))
-                with open(file_path, "w", encoding="utf-8") as f:
-                    json.dump(data, f, indent=2)
-                self.log(f"Exported: {file_path}")
+                pack_data = self.loaded_packs.get(instrument)  # Fetch pack by instrument
+                if not pack_data:
+                    raise ValueError(f"Pack {instrument} saknas i loaded_packs.")
 
-                # --- AI Prompt TXT Export ---
-                prompt_base = f"analysis_prompt_{instrument}_{timeframe_str}_{now}.txt"
-                prompt_path = os.path.abspath(os.path.join(export_dir, prompt_base))
-
-                # Compose the prompt text
-                prompt_lines = []
-                prompt_lines.append("STRICT FORMAT: Output ONLY this, no extra text!")
-                prompt_lines.append("")
-                prompt_lines.append("BIAS: LONG/SHORT")
-                prompt_lines.append("ENTRY: now")
-                prompt_lines.append("SL: <price>")
-                prompt_lines.append("TP: <price>")
-                prompt_lines.append("CONFIDENCE: <0-100>")
-                prompt_lines.append("REASONS:")
-                prompt_lines.append("- <bullet>")
-                prompt_lines.append("- <bullet>")
-                prompt_lines.append("- <bullet>")
-                prompt_lines.append("")
-                prompt_lines.append(f"trade_style: {style}")
-                prompt_lines.append(f"timeframe: {timeframe_str}")
-                prompt_lines.append(f"candle_count: {len(candles)}")
-                if "time_range" in locals() and time_range:
-                    prompt_lines.append(
-                        f"time_range: {time_range['from']} to {time_range['to']}"
-                    )
-                else:
-                    prompt_lines.append("time_range: N/A")
-                prompt_lines.append("")
-                prompt_lines.append("Keep R:R about 1:1 unless strongly justified.")
-                prompt_lines.append("If uncertain, still output but lower confidence.")
-                prompt_lines.append("")
-                prompt_lines.append("---DATA_JSON_START---")
-                prompt_lines.append(json.dumps(data, indent=2, ensure_ascii=False))
-                prompt_lines.append("---DATA_JSON_END---")
-
-                with open(prompt_path, "w", encoding="utf-8") as pf:
-                    pf.write("\n".join(prompt_lines))
-                self.log(f"Prompt exported: {prompt_path}")
-                exported_files.append(file_path)
+                for strategy in selected_strategies:
+                    if strategy == "strategy1":
+                        result = analyze_strategy1(pack_data)
+                        self.loader_log.config(state="normal")
+                        self.loader_log.insert("end", f"{instrument}: {result.get('signal', '-')}\n")
+                        self.loader_log.see("end")
+                        self.loader_log.config(state="disabled")
             except Exception as e:
-                self.log(f"Error exporting: {e}")
+                self.loader_log.config(state="normal")
+                self.loader_log.insert("end", f"Fel vid analys av {instrument}: {e}\n")
+                self.loader_log.see("end")
+                self.loader_log.config(state="disabled")
 
-        # Write index file if multi-export
-        if not self.single_instrument_var.get() and exported_files:
-            index_path = os.path.abspath(
-                os.path.join(
-                    export_dir, f"export_index_{style}_{timeframe_str}_{now}.json"
-                )
-            )
-            with open(index_path, "w", encoding="utf-8") as idxf:
-                json.dump(exported_files, idxf, indent=2)
-            self.log(f"Index file exported: {index_path}")
+    def _update_analyze_button_state(self, *args):
+        # Uppdatera state för "Kör analys"-knappen
+        has_includes = any(
+            self.result_table.item(item, "values")[-1] == "✔"
+            for item in self.result_table.get_children()
+        )
+        has_strategy = self.strategy_var.get()
+        self.analyze_btn["state"] = (
+            "normal" if has_includes and has_strategy else "disabled"
+        )
 
 
 if __name__ == "__main__":
