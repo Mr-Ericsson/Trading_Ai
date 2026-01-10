@@ -1,0 +1,249 @@
+symbol,description,path,category,asset_class,currency_base,currency_profit,digits,point,trade_mode,min_volume,max_volume,volume_step,contract_size,enabled,updated_at
+AUDCAD,Australian Dollar vs Canadian Dollar,Forex\AUDCAD,Forex\AUDCAD,,AUD,CAD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.848824
+AUDCHF,Australian Dollar vs Swiss Franc,Forex\AUDCHF,Forex\AUDCHF,,AUD,CHF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.854783
+AUDJPY,Australian Dollar vs Japanese Yen,Forex\AUDJPY,Forex\AUDJPY,,AUD,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.858135
+AUDNZD,Australian Dollar vs New Zealand Dollar,Forex\AUDNZD,Forex\AUDNZD,,AUD,NZD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.861164
+AUDUSD,Australian Dollar vs US Dollar,Forex\AUDUSD,Forex\AUDUSD,,AUD,USD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.863530
+CADCHF,Canadian Dollar vs Swiss Franc,Forex\CADCHF,Forex\CADCHF,,CAD,CHF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.865804
+CADJPY,Canadian Dollar vs Japanese Yen,Forex\CADJPY,Forex\CADJPY,,CAD,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.868120
+CHFJPY,Swiss Franc vs Japanese Yen,Forex\CHFJPY,Forex\CHFJPY,,CHF,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.870505
+EURAUD,Euro vs Australian Dollar,Forex\EURAUD,Forex\EURAUD,,EUR,AUD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.873343
+EURCAD,Euro vs Canadian Dollar,Forex\EURCAD,Forex\EURCAD,,EUR,CAD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.876035
+EURCHF,Euro vs Swiss Franc,Forex\EURCHF,Forex\EURCHF,,EUR,CHF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.878483
+EURGBP,Euro vs British Pound,Forex\EURGBP,Forex\EURGBP,,EUR,GBP,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.880966
+EURJPY,Euro vs Japanese Yen,Forex\EURJPY,Forex\EURJPY,,EUR,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.883267
+EURNZD,Euro vs New Zealand Dollar,Forex\EURNZD,Forex\EURNZD,,EUR,NZD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.885218
+EURUSD,Euro vs US Dollar,Forex\EURUSD,Forex\EURUSD,,EUR,USD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.887819
+GBPAUD,British Pound vs Australian Dollar,Forex\GBPAUD,Forex\GBPAUD,,GBP,AUD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.890786
+GBPCAD,British Pound vs Canadian Dollar,Forex\GBPCAD,Forex\GBPCAD,,GBP,CAD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.893111
+GBPCHF,British Pound vs Swiss Franc,Forex\GBPCHF,Forex\GBPCHF,,GBP,CHF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.904901
+GBPJPY,British Pound vs Japanese Yen,Forex\GBPJPY,Forex\GBPJPY,,GBP,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.907395
+GBPNZD,British Pound vs New Zealand Dollar,Forex\GBPNZD,Forex\GBPNZD,,GBP,NZD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.909900
+GBPUSD,British Pound vs US Dollar,Forex\GBPUSD,Forex\GBPUSD,,GBP,USD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.912414
+NZDCAD,New Zealand Dollar vs Canadian Dollar,Forex\NZDCAD,Forex\NZDCAD,,NZD,CAD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.914605
+NZDCHF,New Zealand Dollar vs Swiss Franc,Forex\NZDCHF,Forex\NZDCHF,,NZD,CHF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.916656
+NZDJPY,New Zealand Dollar vs Japanese Yen,Forex\NZDJPY,Forex\NZDJPY,,NZD,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.919204
+NZDUSD,New Zealand Dollar vs US Dollar,Forex\NZDUSD,Forex\NZDUSD,,NZD,USD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.922164
+USDCAD,US Dollar vs Canadian Dollar,Forex\USDCAD,Forex\USDCAD,,USD,CAD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.924532
+USDCHF,US Dollar vs Swiss Franc,Forex\USDCHF,Forex\USDCHF,,USD,CHF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.926983
+USDHKD,US Dollar vs Hong Kong Dollar,Forex\USDHKD,Forex\USDHKD,,USD,HKD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.929521
+USDJPY,US Dollar vs Japanese Yen,Forex\USDJPY,Forex\USDJPY,,USD,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.931876
+AUDHUF,Australian Dollar vs Hungarian Forint,Forex Exotics\AUDHUF,Forex Exotics\AUDHUF,,AUD,HUF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.934563
+AUDSGD,Australian Dollar vs Singaporean Dollar,Forex Exotics\AUDSGD,Forex Exotics\AUDSGD,,AUD,SGD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.937715
+CHFDKK,Swiss Franc vs Danish Krone,Forex Exotics\CHFDKK,Forex Exotics\CHFDKK,,CHF,DKK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.940309
+CHFHUF,Swiss Franc vs Hungarian Forint,Forex Exotics\CHFHUF,Forex Exotics\CHFHUF,,CHF,HUF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.942637
+CHFNOK,Swiss Franc vs Norwegian Krone,Forex Exotics\CHFNOK,Forex Exotics\CHFNOK,,CHF,NOK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.944755
+CHFPLN,Swiss Franc vs Polish Zloty,Forex Exotics\CHFPLN,Forex Exotics\CHFPLN,,CHF,PLN,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.947111
+CHFSEK,Swiss Franc vs Swedish Krona,Forex Exotics\CHFSEK,Forex Exotics\CHFSEK,,CHF,SEK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.949823
+CHFSGD,Swiss Franc vs Singaporean Dollar,Forex Exotics\CHFSGD,Forex Exotics\CHFSGD,,CHF,SGD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.952789
+EURCZK,Euro vs Czech Koruna,Forex Exotics\EURCZK,Forex Exotics\EURCZK,,EUR,CZK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.956110
+EURDKK,Euro vs Danish Krone,Forex Exotics\EURDKK,Forex Exotics\EURDKK,,EUR,DKK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.958516
+EURHKD,Euro vs Hong Kong Dollar,Forex Exotics\EURHKD,Forex Exotics\EURHKD,,EUR,HKD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.960634
+EURHUF,Euro vs Hungarian Forint,Forex Exotics\EURHUF,Forex Exotics\EURHUF,,EUR,HUF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.963122
+EURILS,Euro vs Israeli Shekel,Forex Exotics\EURILS,Forex Exotics\EURILS,,EUR,ILS,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.965298
+EURMXN,Euro vs Mexican Peso,Forex Exotics\EURMXN,Forex Exotics\EURMXN,,EUR,MXN,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.967594
+EURNOK,Euro vs Norwegian Krone,Forex Exotics\EURNOK,Forex Exotics\EURNOK,,EUR,NOK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.969942
+EURPLN,Euro vs Polish Zloty,Forex Exotics\EURPLN,Forex Exotics\EURPLN,,EUR,PLN,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.972710
+EURRUB,Euro vs Russian Ruble,Forex Exotics\EURRUB,Forex Exotics\EURRUB,,EUR,RUB,5,1.0e-05,3,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.975204
+EURSEK,Euro vs Swedish Krona,Forex Exotics\EURSEK,Forex Exotics\EURSEK,,EUR,SEK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.977428
+EURSGD,Euro vs Singaporean Dollar,Forex Exotics\EURSGD,Forex Exotics\EURSGD,,EUR,SGD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.979767
+EURTRY,Euro vs Turkish Lira,Forex Exotics\EURTRY,Forex Exotics\EURTRY,,EUR,TRY,5,1.0e-05,3,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.981844
+EURZAR,Euro vs South African Rand,Forex Exotics\EURZAR,Forex Exotics\EURZAR,,EUR,ZAR,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.984602
+ZARJPY,South African Rand vs Japanese Yen,Forex Exotics\ZARJPY,Forex Exotics\ZARJPY,,ZAR,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.987570
+GBPDKK,British Pound vs Danish Krone,Forex Exotics\GBPDKK,Forex Exotics\GBPDKK,,GBP,DKK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.990535
+GBPHUF,British Pound vs Hungarian Forint,Forex Exotics\GBPHUF,Forex Exotics\GBPHUF,,GBP,HUF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.993020
+GBPMXN,British Pound vs Mexican Peso,Forex Exotics\GBPMXN,Forex Exotics\GBPMXN,,GBP,MXN,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.995352
+GBPNOK,British Pound vs Norwegian Krone,Forex Exotics\GBPNOK,Forex Exotics\GBPNOK,,GBP,NOK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:36.997924
+GBPPLN,British Pound vs Polish Zloty,Forex Exotics\GBPPLN,Forex Exotics\GBPPLN,,GBP,PLN,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.000441
+GBPSEK,British Pound vs Swedish Krona,Forex Exotics\GBPSEK,Forex Exotics\GBPSEK,,GBP,SEK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.002513
+GBPSGD,British Pound vs Singaporean Dollar,Forex Exotics\GBPSGD,Forex Exotics\GBPSGD,,GBP,SGD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.004738
+GBPTRY,British Pound vs Turkish Lira,Forex Exotics\GBPTRY,Forex Exotics\GBPTRY,,GBP,TRY,5,1.0e-05,3,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.007217
+GBPZAR,British Pound vs South African Rand,Forex Exotics\GBPZAR,Forex Exotics\GBPZAR,,GBP,ZAR,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.009625
+HKDJPY,Hong Kong Dollar vs Japanese Yen,Forex Exotics\HKDJPY,Forex Exotics\HKDJPY,,HKD,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.011842
+MXNJPY,Mexican Peso vs Japanese Yen,Forex Exotics\MXNJPY,Forex Exotics\MXNJPY,,MXN,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.014469
+NOKJPY,Norwegian Krone vs Japanese Yen,Forex Exotics\NOKJPY,Forex Exotics\NOKJPY,,NOK,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.016651
+NOKSEK,Norwegian Krone vs Swedish Krona,Forex Exotics\NOKSEK,Forex Exotics\NOKSEK,,NOK,SEK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.018934
+NZDHUF,New Zealand Dollar vs Hungarian Forint,Forex Exotics\NZDHUF,Forex Exotics\NZDHUF,,NZD,HUF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.021783
+NZDSGD,New Zealand Dollar vs Singaporean Dollar,Forex Exotics\NZDSGD,Forex Exotics\NZDSGD,,NZD,SGD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.024295
+SEKJPY,Swedish Krona vs Japanese Yen,Forex Exotics\SEKJPY,Forex Exotics\SEKJPY,,SEK,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.026729
+SGDJPY,Singaporean Dollar vs Japanese Yen,Forex Exotics\SGDJPY,Forex Exotics\SGDJPY,,SGD,JPY,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.029015
+USDCNH,US Dollar vs Chinese Yuan,Forex Exotics\USDCNH,Forex Exotics\USDCNH,,USD,CNH,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.031620
+USDCZK,US Dollar vs Czech Koruna,Forex Exotics\USDCZK,Forex Exotics\USDCZK,,USD,CZK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.033863
+USDDKK,US Dollar vs Danish Krone,Forex Exotics\USDDKK,Forex Exotics\USDDKK,,USD,DKK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.036249
+USDHUF,US Dollar vs Hungarian Forint,Forex Exotics\USDHUF,Forex Exotics\USDHUF,,USD,HUF,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.038901
+USDILS,US Dollar vs Israeli Shekel,Forex Exotics\USDILS,Forex Exotics\USDILS,,USD,ILS,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.041061
+USDMXN,US Dollar vs Mexican Peso,Forex Exotics\USDMXN,Forex Exotics\USDMXN,,USD,MXN,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.043316
+USDNOK,US Dollar vs Norwegian Krone,Forex Exotics\USDNOK,Forex Exotics\USDNOK,,USD,NOK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.045618
+USDPLN,US Dollar vs Polish Zloty,Forex Exotics\USDPLN,Forex Exotics\USDPLN,,USD,PLN,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.048468
+USDRUB,US Dollar vs Russian Ruble,Forex Exotics\USDRUB,Forex Exotics\USDRUB,,USD,RUB,5,1.0e-05,3,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.050896
+USDSEK,US Dollar vs Swedish Krona,Forex Exotics\USDSEK,Forex Exotics\USDSEK,,USD,SEK,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.053178
+USDSGD,US Dollar vs Singaporean Dollar,Forex Exotics\USDSGD,Forex Exotics\USDSGD,,USD,SGD,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.056267
+USDTHB,US Dollar vs Thai Baht,Forex Exotics\USDTHB,Forex Exotics\USDTHB,,USD,THB,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.058840
+USDTRY,US Dollar vs Turkish Lira,Forex Exotics\USDTRY,Forex Exotics\USDTRY,,USD,TRY,5,1.0e-05,3,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.061420
+USDZAR,US Dollar vs South African Rand,Forex Exotics\USDZAR,Forex Exotics\USDZAR,,USD,ZAR,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.063769
+USDBRL,US Dollar vs Brazilian Real,Forex Exotics\USDBRL,Forex Exotics\USDBRL,,USD,BRL,5,1.0e-05,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.066347
+USDIDR,US Dollar vs Indonesian Rupiah,Forex Exotics\USDIDR,Forex Exotics\USDIDR,,USD,IDR,1,0.1,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.068762
+USDKRW,US Dollar vs South Korean Won,Forex Exotics\USDKRW,Forex Exotics\USDKRW,,USD,KRW,2,0.01,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.071247
+USDINR,US Dollar vs Indian Rupee,Forex Exotics\USDINR,Forex Exotics\USDINR,,USD,INR,3,0.001,4,0.01,100.0,0.01,100000.0,0,2026-01-09T00:02:37.074071
+XAGEUR,Silver vs Euro,Commodities\XAGEUR,Commodities\XAGEUR,,XAG,EUR,3,0.001,4,0.01,100.0,0.01,5000.0,0,2026-01-09T00:02:37.076612
+XAGUSD,Silver vs US Dollar,Commodities\XAGUSD,Commodities\XAGUSD,,XAG,USD,3,0.001,4,0.01,100.0,0.01,5000.0,0,2026-01-09T00:02:37.079159
+XALUSD,Aluminium vs US Dollar,Commodities\XALUSD,Commodities\XALUSD,,XAL,USD,3,0.001,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.081777
+XAUAUD,Gold vs Australian Dollar,Commodities\XAUAUD,Commodities\XAUAUD,,XAU,AUD,2,0.01,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.084225
+XAUEUR,Gold vs Euro,Commodities\XAUEUR,Commodities\XAUEUR,,XAU,EUR,2,0.01,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.086465
+XAUUSD,Gold vs US Dollar,Commodities\XAUUSD,Commodities\XAUUSD,,XAU,USD,2,0.01,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.089123
+XCUUSD,Copper vs US Dollar,Commodities\XCUUSD,Commodities\XCUUSD,,XCU,USD,3,0.001,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.091693
+XNIUSD,Nickel vs US Dollar,Commodities\XNIUSD,Commodities\XNIUSD,,XNI,USD,3,0.001,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.094075
+XPBUSD,Lead vs US Dollar,Commodities\XPBUSD,Commodities\XPBUSD,,XPB,USD,3,0.001,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.096537
+XPDUSD,Palladium vs US Dollar,Commodities\XPDUSD,Commodities\XPDUSD,,XPD,USD,2,0.01,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.098701
+XPTUSD,Platinum vs US Dollar,Commodities\XPTUSD,Commodities\XPTUSD,,XPT,USD,2,0.01,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.100964
+XZNUSD,Zinc vs US Dollar,Commodities\XZNUSD,Commodities\XZNUSD,,XZN,USD,3,0.001,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.103590
+XBRUSD,Brent Crude Oil vs US Dollar,Energy\XBRUSD,Energy\XBRUSD,,XBR,USD,3,0.001,4,0.01,100.0,0.01,1000.0,0,2026-01-09T00:02:37.106173
+XNGUSD,Natural Gas vs US Dollar,Energy\XNGUSD,Energy\XNGUSD,,XNG,USD,4,0.0001,4,0.01,100.0,0.01,10000.0,0,2026-01-09T00:02:37.108901
+XTIUSD,West Texas Intermediate vs US Dollar,Energy\XTIUSD,Energy\XTIUSD,,XTI,USD,3,0.001,4,0.01,100.0,0.01,1000.0,0,2026-01-09T00:02:37.111565
+AUS200,Australia 200 Index,Indices\AUS200,Indices\AUS200,,AUD,AUD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.113767
+E35,Spain 35 Index,Indices\E35,Indices\E35,,EUR,EUR,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.115897
+EUSTX50,Euro 50 Index,Indices\EUSTX50,Indices\EUSTX50,,EUR,EUR,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.118243
+FRA40,France 40 Index,Indices\FRA40,Indices\FRA40,,EUR,EUR,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.120829
+GER40,German 40 Index,Indices\GER40,Indices\GER40,,EUR,EUR,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.123561
+HK50,Hong Kong 50 Index,Indices\HK50,Indices\HK50,,HKD,HKD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.126030
+JPN225,Japan 225 Index,Indices\JPN225,Indices\JPN225,,JPY,JPY,2,0.01,4,0.01,100.0,0.01,10.0,0,2026-01-09T00:02:37.128148
+NAS100,US Tech 100 Index,Indices\NAS100,Indices\NAS100,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.130398
+UK100,UK 100 Index,Indices\UK100,Indices\UK100,,GBP,GBP,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.132841
+US30,US 30 Index,Indices\US30,Indices\US30,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.135006
+US500,US 500 Index,Indices\US500,Indices\US500,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.137625
+USDX,US Dollar Index,Indices\USDX,Indices\USDX,,USD,USD,3,0.001,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.140503
+CHINAH,China H-SHARES Index,Indices\CHINAH,Indices\CHINAH,,HKD,HKD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.142788
+CA60,Canada 60 Index,Indices\CA60,Indices\CA60,,CAD,CAD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.145217
+NETH25,Netherlands 25 Index,Indices\NETH25,Indices\NETH25,,EUR,EUR,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.148466
+US2000,US 2000 Index,Indices\US2000,Indices\US2000,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.151133
+BCHUSD,Bitcoin Cash vs US Dollar,Crypto\BCHUSD,Crypto\BCHUSD,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.153738
+BTCUSD,Bitcoin vs US Dollar,Crypto\BTCUSD,Crypto\BTCUSD,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.156595
+ETHUSD,Ethereum vs US Dollar,Crypto\ETHUSD,Crypto\ETHUSD,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.159412
+LTCUSD,Litecoin vs US Dollar,Crypto\LTCUSD,Crypto\LTCUSD,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.161644
+DOTUSD,Polkadot vs US Dollar,Crypto\DOTUSD,Crypto\DOTUSD,,USD,USD,3,0.001,4,0.01,100.0,0.01,50.0,0,2026-01-09T00:02:37.164109
+EOSUSD,EOS vs US Dollar,Crypto\EOSUSD,Crypto\EOSUSD,,USD,USD,4,0.0001,3,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.166433
+LNKUSD,Chainlink vs US Dollar,Crypto\LNKUSD,Crypto\LNKUSD,,USD,USD,3,0.001,4,0.01,100.0,0.01,10.0,0,2026-01-09T00:02:37.169095
+XLMUSD,Stellar vs US Dollar,Crypto\XLMUSD,Crypto\XLMUSD,,USD,USD,5,1.0e-05,4,0.01,100.0,0.01,10000.0,0,2026-01-09T00:02:37.172233
+DOGEUSD,Dogecoin vs US Dollar,Crypto\DOGEUSD,Crypto\DOGEUSD,,USD,USD,5,1.0e-05,4,0.01,100.0,0.01,1000.0,0,2026-01-09T00:02:37.175019
+ADAUSD,Cardano vs US Dollar,Crypto\ADAUSD,Crypto\ADAUSD,,USD,USD,4,0.0001,4,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.177568
+BNBUSD,Binance Coin vs US Dollar,Crypto\BNBUSD,Crypto\BNBUSD,,USD,USD,2,0.01,4,0.01,100.0,0.01,1.0,0,2026-01-09T00:02:37.180093
+MATICUSD,Polygon vs US Dollar,Crypto\MATICUSD,Crypto\MATICUSD,,USD,USD,4,0.0001,4,0.01,100.0,0.01,10000.0,0,2026-01-09T00:02:37.182365
+SOLUSD,Solana vs US Dollar,Crypto\SOLUSD,Crypto\SOLUSD,,USD,USD,3,0.001,4,0.01,100.0,0.01,1000.0,0,2026-01-09T00:02:37.184793
+AVAXUSD,Avalanche vs US Dollar,Crypto\AVAXUSD,Crypto\AVAXUSD,,USD,USD,3,0.001,4,0.01,100.0,0.01,1000.0,0,2026-01-09T00:02:37.187439
+Apple,Apple,Equities\Apple,Equities\Apple,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.189858
+Amazon,Amazon,Equities\Amazon,Equities\Amazon,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.192199
+Alphabet-A,Alphabet Inc - A,Equities\Alphabet-A,Equities\Alphabet-A,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.194710
+Alphabet-C,Alphabet Inc - C,Equities\Alphabet-C,Equities\Alphabet-C,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.197145
+Netflix,Netflix,Equities\Netflix,Equities\Netflix,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.199400
+Tesla,Tesla,Equities\Tesla,Equities\Tesla,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.202116
+Adobe,Adobe,Equities\Adobe,Equities\Adobe,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.205098
+AMD,Advanced Micro Devices,Equities\AMD,Equities\AMD,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.207536
+Amgen,Amgen,Equities\Amgen,Equities\Amgen,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.209876
+Atlassian,Atlassian,Equities\Atlassian,Equities\Atlassian,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.212144
+ADP,Automatic Data Processing,Equities\ADP,Equities\ADP,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.214401
+Boeing,Boeing Co,Equities\Boeing,Equities\Boeing,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.216412
+Booking,Booking Holdings Inc,Equities\Booking,Equities\Booking,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.219104
+Broadcom,Broadcom Inc,Equities\Broadcom,Equities\Broadcom,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.222023
+Caterpillar,Caterpillar,Equities\Caterpillar,Equities\Caterpillar,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.224524
+Charter,Charter Communications Inc,Equities\Charter,Equities\Charter,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.226672
+Chevron,Chevron,Equities\Chevron,Equities\Chevron,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.229144
+Cisco,Cisco Systems Inc,Equities\Cisco,Equities\Cisco,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.231533
+Coca-Cola,Coca-Cola,Equities\Coca-Cola,Equities\Coca-Cola,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.234560
+Comcast,Comcast Corp,Equities\Comcast,Equities\Comcast,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.237247
+Dow,Dow Inc,Equities\Dow,Equities\Dow,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.239932
+eBay,eBay,Equities\eBay,Equities\eBay,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.242267
+Honeywell,Honeywell International Inc,Equities\Honeywell,Equities\Honeywell,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.244672
+IBM,International Business Machines Corp,Equities\IBM,Equities\IBM,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.246822
+Intel,Intel,Equities\Intel,Equities\Intel,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.249213
+McDonalds,McDonalds,Equities\McDonalds,Equities\McDonalds,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.251605
+Merck,Merck & Co Inc,Equities\Merck,Equities\Merck,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.254002
+Microsoft,Microsoft,Equities\Microsoft,Equities\Microsoft,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.256609
+Nike,Nike,Equities\Nike,Equities\Nike,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.258903
+PayPal,PayPal,Equities\PayPal,Equities\PayPal,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.261012
+Pepsi,Pepsi,Equities\Pepsi,Equities\Pepsi,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.263138
+Salesforce,Salesforce,Equities\Salesforce,Equities\Salesforce,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.265424
+Travelers,Travelers,Equities\Travelers,Equities\Travelers,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.267604
+UnitedHealth,UnitedHealth,Equities\UnitedHealth,Equities\UnitedHealth,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.269943
+Verizon,Verizon,Equities\Verizon,Equities\Verizon,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.272483
+Visa,Visa,Equities\Visa,Equities\Visa,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.274855
+Walmart,Walmart,Equities\Walmart,Equities\Walmart,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.277529
+3M,3M Co,Equities\3M,Equities\3M,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.280014
+AmericanExpress,American Express,Equities\AmericanExpress,Equities\AmericanExpress,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.282286
+AppliedMaterials,Applied Materials,Equities\AppliedMaterials,Equities\AppliedMaterials,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.284845
+CostcoWholesale,Costco Wholesale,Equities\CostcoWholesale,Equities\CostcoWholesale,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.287680
+ElectronicArts,Electronic Arts,Equities\ElectronicArts,Equities\ElectronicArts,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.289956
+GileadSciences,Gilead Sciences,Equities\GileadSciences,Equities\GileadSciences,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.292264
+GoldmanSachs,Goldman Sachs,Equities\GoldmanSachs,Equities\GoldmanSachs,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.294724
+HomeDepot,Home Depot,Equities\HomeDepot,Equities\HomeDepot,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.297197
+Johnson&Johnson,Johnson & Johnson,Equities\Johnson&Johnson,Equities\Johnson&Johnson,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.299542
+JPMorganChase,JPMorgan Chase  & Co,Equities\JPMorganChase,Equities\JPMorganChase,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.302044
+Procter&Gamble,Procter & Gamble,Equities\Procter&Gamble,Equities\Procter&Gamble,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.304671
+WaltDisney,Walt Disney,Equities\WaltDisney,Equities\WaltDisney,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.307262
+Meta,Meta,Equities\Meta,Equities\Meta,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.309607
+Target,Target Corporation,Equities\Target,Equities\Target,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.312550
+Shopify,Shopify,Equities\Shopify,Equities\Shopify,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.314846
+ServiceNow,ServiceNow Inc.,Equities\ServiceNow,Equities\ServiceNow,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.316945
+Lyft,Lyft,Equities\Lyft,Equities\Lyft,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.319170
+Starbucks,Starbucks Corporation,Equities\Starbucks,Equities\Starbucks,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.322744
+BlackRock,BlackRock Inc.,Equities\BlackRock,Equities\BlackRock,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.325257
+Citigroup,Citigroup Inc.,Equities\Citigroup,Equities\Citigroup,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.328168
+Medtronic,Medtronic Plc,Equities\Medtronic,Equities\Medtronic,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.330271
+CVSHealth,CVS Health Corporation,Equities\CVSHealth,Equities\CVSHealth,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.332384
+Intuit,Intuit Inc.,Equities\Intuit,Equities\Intuit,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.334561
+UnionPacific,Union Pacific Corporation,Equities\UnionPacific,Equities\UnionPacific,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.336669
+PhilipMorrisInternational,Philip Morris International Inc.,Equities\PhilipMorrisInternational,Equities\PhilipMorrisInternational,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.339579
+TexasInstruments,Texas Instruments Inc,Equities\TexasInstruments,Equities\TexasInstruments,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.341858
+UnitedParcelService,United Parcel Service Inc. Class B,Equities\UnitedParcelService,Equities\UnitedParcelService,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.344229
+CharlesSchwab,Charles Schwab Corporation,Equities\CharlesSchwab,Equities\CharlesSchwab,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.346559
+Pinterest,Pinterest,Equities\Pinterest,Equities\Pinterest,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.349065
+AT&T,AT&T Inc.,Equities\AT&T,Equities\AT&T,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.351258
+MorganStanley,Morgan Stanley,Equities\MorganStanley,Equities\MorganStanley,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.353554
+Qualcomm,Qualcomm Inc,Equities\Qualcomm,Equities\Qualcomm,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.356175
+Roku,Roku,Equities\Roku,Equities\Roku,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.358762
+WellsFargo,Wells Fargo & Company,Equities\WellsFargo,Equities\WellsFargo,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.361265
+DocuSign,DocuSign,Equities\DocuSign,Equities\DocuSign,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.363647
+Accenture,Accenture Plc Class A,Equities\Accenture,Equities\Accenture,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.365913
+Oracle,Oracle Corporation,Equities\Oracle,Equities\Oracle,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.368087
+ThermoFisherScientific,Thermo Fisher Scientific Inc.,Equities\ThermoFisherScientific,Equities\ThermoFisherScientific,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.370356
+Toyota,Toyota Motor,Equities\Toyota,Equities\Toyota,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.373006
+Pfizer,Pfizer Inc.,Equities\Pfizer,Equities\Pfizer,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.375428
+Twilio,Twilio,Equities\Twilio,Equities\Twilio,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.377574
+Spotify,Spotify,Equities\Spotify,Equities\Spotify,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.379781
+Doordash,Doordash,Equities\Doordash,Equities\Doordash,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.382406
+ExxonMobil,Exxon Mobil Corporation,Equities\ExxonMobil,Equities\ExxonMobil,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.384717
+AlibabaGroup,Alibaba Group Holding Ltd - ADR,Equities\AlibabaGroup,Equities\AlibabaGroup,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.386789
+NIO,NIO Inc.,Equities\NIO,Equities\NIO,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.389171
+Mastercard,Mastercard Inc Class A,Equities\Mastercard,Equities\Mastercard,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.391684
+BankofAmericaCorp,Bank of America Corp,Equities\BankofAmericaCorp,Equities\BankofAmericaCorp,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.394010
+Coinbase,Coinbase,Equities\Coinbase,Equities\Coinbase,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.396138
+Snapchat,Snapchat,Equities\Snapchat,Equities\Snapchat,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.398172
+LucidGroup,Lucid Group,Equities\LucidGroup,Equities\LucidGroup,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.400302
+NVIDIA,NVIDIA Corporation,Equities\NVIDIA,Equities\NVIDIA,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.402457
+TSMC,Taiwan Semiconductor Manufacturing Company,Equities\TSMC,Equities\TSMC,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.405552
+Uber,Uber,Equities\Uber,Equities\Uber,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.408030
+GeneralMotors,General Motors Company,Equities\GeneralMotors,Equities\GeneralMotors,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.410426
+Snowflake,Snowflake,Equities\Snowflake,Equities\Snowflake,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.436576
+Ford,Ford Motor Company,Equities\Ford,Equities\Ford,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.439850
+Airbnb,Airbnb,Equities\Airbnb,Equities\Airbnb,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.442715
+MicronTechnology,Micron Technology Inc.,Equities\MicronTechnology,Equities\MicronTechnology,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.445850
+TMEGroup,Tencent Music Entertainment Group,Equities\TMEGroup,Equities\TMEGroup,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.448665
+RobinhoodMarkets,Robinhood Markets,Equities\RobinhoodMarkets,Equities\RobinhoodMarkets,,USD,USD,4,0.0001,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.451554
+IntuitiveSurgical,Intuitive Surgical Inc.,Equities\IntuitiveSurgical,Equities\IntuitiveSurgical,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.454352
+S&PGlobal,S&P Global Inc.,Equities\S&PGlobal,Equities\S&PGlobal,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.457052
+GeneralElectric,General Electric Company,Equities\GeneralElectric,Equities\GeneralElectric,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.459530
+Berkshire,Berkshire B,Equities\Berkshire,Equities\Berkshire,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.461978
+Baidu,Baidu Inc,Equities\Baidu,Equities\Baidu,,USD,USD,2,0.01,4,0.1,500.0,0.1,1.0,0,2026-01-09T00:02:37.464118
+COFARA,Arabica Coffee vs US Dollar,Soft Commodity\COFARA,Soft Commodity\COFARA,,USD,USD,2,0.01,4,1.0,100.0,1.0,10.0,0,2026-01-09T00:02:37.466607
+COFROB,Robusta Coffee vs US Dollar,Soft Commodity\COFROB,Soft Commodity\COFROB,,USD,USD,2,0.01,4,1.0,100.0,1.0,1.0,0,2026-01-09T00:02:37.468768
+CORN,Corn vs US Dollar,Soft Commodity\CORN,Soft Commodity\CORN,,USD,USD,2,0.01,4,1.0,100.0,1.0,2.0,0,2026-01-09T00:02:37.471243
+COTTON,Cotton vs US Dollar,Soft Commodity\COTTON,Soft Commodity\COTTON,,USD,USD,3,0.001,4,1.0,100.0,1.0,10.0,0,2026-01-09T00:02:37.473766
+OJ,Orange Juice vs US Dollar,Soft Commodity\OJ,Soft Commodity\OJ,,USD,USD,2,0.01,3,1.0,100.0,1.0,10.0,0,2026-01-09T00:02:37.475926
+SOYBEAN,Soybeans vs US Dollar,Soft Commodity\SOYBEAN,Soft Commodity\SOYBEAN,,USD,USD,2,0.01,4,1.0,100.0,1.0,1.0,0,2026-01-09T00:02:37.478223
+SUGARRAW,Raw Sugar vs US Dollar,Soft Commodity\SUGARRAW,Soft Commodity\SUGARRAW,,USD,USD,3,0.001,4,1.0,100.0,1.0,50.0,0,2026-01-09T00:02:37.480652
+UKCOCOA,UK Cocoa vs Great British Pound,Soft Commodity\UKCOCOA,Soft Commodity\UKCOCOA,,GBP,GBP,2,0.01,3,1.0,100.0,1.0,1.0,0,2026-01-09T00:02:37.482834
+USCOCOA,US Cocoa vs US Dollar,Soft Commodity\USCOCOA,Soft Commodity\USCOCOA,,USD,USD,2,0.01,4,1.0,100.0,1.0,1.0,0,2026-01-09T00:02:37.485002
+WHEAT,Wheat vs US Dollar,Soft Commodity\WHEAT,Soft Commodity\WHEAT,,USD,USD,2,0.01,4,1.0,100.0,1.0,1.0,0,2026-01-09T00:02:37.487498
+SUGAR,White Sugar vs US Dollar,Soft Commodity\SUGAR,Soft Commodity\SUGAR,,USD,USD,2,0.01,3,1.0,100.0,1.0,2.0,0,2026-01-09T00:02:37.490653
+UST05Y,US T-Note 5 Yr,Bonds\UST05Y,Bonds\UST05Y,,USD,USD,3,0.001,3,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.493050
+UST10Y,US T-Note 10 Yr,Bonds\UST10Y,Bonds\UST10Y,,USD,USD,3,0.001,3,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.495234
+UKGILT,UK Gilt,Bonds\UKGILT,Bonds\UKGILT,,GBP,GBP,3,0.001,3,0.01,100.0,0.01,100.0,0,2026-01-09T00:02:37.497848

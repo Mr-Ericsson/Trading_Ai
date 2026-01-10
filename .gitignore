@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# MT5/MetaTrader5
+*.ex5
+*.ex4
+*.mq5
+*.mq4
+*.hst
+*.log
+*.dat
+*.ini
+*.set
+*.srv
+*.tmp
+MQL5/
+MQL4/
+
+# Local exports/logs
+exports/
+logs/
+*.log
+*.tmp
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
