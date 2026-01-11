@@ -102,7 +102,6 @@ class StartPage(QWidget):
     def _fetch_symbols(self):
         """Fetch symbols from MT5 and sync with the database."""
         print("DEBUG: _fetch_symbols clicked")
-        QMessageBox.information(self, "DEBUG", "Click registered")
         try:
             self.controller.update_status("Fetching...", color="orange")
             self.controller.log_action("Started fetching symbols from MT5.")

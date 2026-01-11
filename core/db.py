@@ -85,6 +85,16 @@ notes TEXT NULL
     conn.close()
 
 
+def derive_category(path: str) -> str:
+    """Derive category from path."""
+    if not path:
+        return ""
+    p = str(path).strip()
+    if "\\" in p:
+        return p.split("\\", 1)[0].strip()
+    return p
+
+
 # Upsert instrument row
 def upsert_instrument(db_path: str, row: dict):
     import datetime
@@ -109,15 +119,17 @@ def upsert_instrument(db_path: str, row: dict):
         "enabled",
         "updated_at",
     ]
+    # Derive category from path
+    row['category'] = derive_category(row.get('path', ''))
     values = [row.get(k) for k in keys]
     conn = sqlite3.connect(db_path)
     c = conn.cursor()
-    # Hämta nuvarande enabled-värde om symbolen redan finns
+    # Fetch current enabled value if symbol exists
     c.execute("SELECT enabled FROM instruments WHERE symbol=?", (row["symbol"],))
     res = c.fetchone()
     was_existing = res is not None
     if was_existing:
-        # Symbol finns redan, behåll enabled-värdet
+        # Preserve enabled value for existing symbols
         row["enabled"] = res[0]
         values = [row.get(k) for k in keys]
         c.execute(
@@ -130,7 +142,9 @@ def upsert_instrument(db_path: str, row: dict):
             values,
         )
     else:
-        # Ny symbol, enabled sätts enligt row (oftast 0)
+        # Set enabled=0 for new symbols
+        row["enabled"] = 0
+        values = [row.get(k) for k in keys]
         c.execute(
             f"""
             INSERT INTO instruments ({','.join(keys)})
@@ -255,3 +269,42 @@ def normalize_categories(db_path: str):
     cats = sorted([r[0] for r in c.fetchall()])
     conn.close()
     return updated, cats
+
+
+def list_distinct_categories(db_path: str) -> list[str]:
+    """Fetch distinct, non-empty categories from the instruments table."""
+    conn = sqlite3.connect(db_path)
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            SELECT DISTINCT category FROM instruments
+            WHERE category IS NOT NULL AND TRIM(category) <> ''
+            ORDER BY category;
+            """
+        )
+        return [row[0] for row in cursor.fetchall()]
+    finally:
+        conn.close()
+
+
+def backfill_categories(db_path: str):
+    """Backfill categories for existing rows based on path."""
+    conn = sqlite3.connect(db_path)
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            UPDATE instruments
+            SET category =
+              CASE
+                WHEN path IS NULL OR TRIM(path) = '' THEN category
+                WHEN instr(path, '\\') > 0 THEN TRIM(substr(path, 1, instr(path, '\\') - 1))
+                ELSE TRIM(path)
+              END
+            WHERE category IS NULL OR TRIM(category) = '';
+            """
+        )
+        conn.commit()
+    finally:
+        conn.close()

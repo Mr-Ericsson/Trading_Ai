@@ -23,9 +23,10 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QThread, Signal
 import MetaTrader5 as mt5
 import sys
+import sqlite3
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
-from core.db import list_instruments
+from core.db import list_instruments, list_distinct_categories
 from core.config import DEFAULT_CATEGORIES_BY_STYLE, ALL_CATEGORIES
 
 
@@ -248,6 +249,14 @@ class ExportPage(QWidget):
         title.setStyleSheet("font-size: 18pt; font-weight: bold;")
         root.addWidget(title)
 
+        # Log box (initialize early)
+        self.log_box = QPlainTextEdit()
+        self.log_box.setReadOnly(True)
+        self.log_box.setMinimumHeight(220)
+        self.log_box.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding
+        )
+
         # Scrollable body
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -335,16 +344,9 @@ class ExportPage(QWidget):
         self.export_btn.clicked.connect(self.export_analysis)
         body.addWidget(self.export_btn)
 
-        # Log box
+        # Log box (add to layout after categories UI)
         log_label = QLabel("Export Log:")
         body.addWidget(log_label)
-
-        self.log_box = QPlainTextEdit()
-        self.log_box.setReadOnly(True)
-        self.log_box.setMinimumHeight(220)
-        self.log_box.setSizePolicy(
-            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding
-        )
         body.addWidget(self.log_box, 1)
 
         # Back button
@@ -355,10 +357,18 @@ class ExportPage(QWidget):
 
     def _init_categories_ui(self, layout):
         """Initialize the categories checkboxes UI."""
+        # Fetch distinct categories from the database
+        raw_categories = []
+        try:
+            raw_categories = list_distinct_categories(self.controller.db_path)
+            self.log_box.appendPlainText(f"db_path: {self.controller.db_path}")
+            self.log_box.appendPlainText(f"distinct categories count: {len(raw_categories)}")
+            self.log_box.appendPlainText(f"distinct categories: {repr(raw_categories)}")
+        except Exception as e:
+            self.log_box.appendPlainText(f"Error fetching categories: {e}")
+
         self.categories_group = QGroupBox("Categories")
-        self.categories_group.setEnabled(
-            True
-        )  # Initially enabled (not single instrument)
+        self.categories_group.setEnabled(True)  # Initially enabled (not single instrument)
 
         categories_layout = QGridLayout()
         categories_layout.setContentsMargins(12, 8, 12, 8)
@@ -371,26 +381,25 @@ class ExportPage(QWidget):
             self.all_categories_cb, 0, 0, 1, 2
         )  # Span 2 columns
 
-        # Individual category checkboxes in 2 columns
+        # Individual category checkboxes in 5 columns
         self.category_cbs = {}
-        if ALL_CATEGORIES:
+        if raw_categories:
             row = 1
             col = 0
-            for cat in sorted(ALL_CATEGORIES):
+            for cat in sorted(raw_categories):
                 cb = QCheckBox(cat)
                 cb.stateChanged.connect(self._on_category_changed)
                 self.category_cbs[cat] = cb
                 categories_layout.addWidget(cb, row, col)
                 col += 1
-                if col > 1:
+                if col > 4:  # 5 columns
                     col = 0
                     row += 1
         else:
             # Error if no categories
-            error_label = QLabel("No categories loaded from config.")
+            error_label = QLabel("No categories in DB (category column empty)")
             error_label.setStyleSheet("color: red;")
-            categories_layout.addWidget(error_label, 1, 0, 1, 2)
-            self.controller.update_status("No categories loaded", color="red")
+            categories_layout.addWidget(error_label, 1, 0, 1, 5)
 
         self.categories_group.setLayout(categories_layout)
         self.categories_group.setSizePolicy(
@@ -474,7 +483,7 @@ class ExportPage(QWidget):
                     )
                 symbols.extend([row[0] for row in rows])
 
-        self.log_box.append(f"Exporting for {len(symbols)} symbol(s)...\n")
+        self.log_box.appendPlainText(f"Exporting for {len(symbols)} symbol(s)...\n")
 
         # Create export directory
         export_dir = os.path.join(os.path.dirname(__file__), "..", "..", "exports")
@@ -490,14 +499,76 @@ class ExportPage(QWidget):
             export_dir,
             single_instrument,
         )
-        self.export_worker.log_signal.connect(self.log_box.append)
+        self.export_worker.log_signal.connect(self.log_box.appendPlainText)
         self.export_worker.finished_signal.connect(self._on_export_finished)
         self.export_btn.setEnabled(False)
         self.export_worker.start()
 
     def _on_export_finished(self, exported_files):
         """Handle export completion."""
-        self.log_box.append(
+        self.log_box.appendPlainText(
             f"\nExport complete! {len(exported_files)} file(s) exported.\n"
         )
         self.export_btn.setEnabled(True)
+
+        # Schema audit: Log DB schema and facts
+        conn = sqlite3.connect(self.controller.db_path)
+        cursor = conn.cursor()
+
+        # Log table names
+        try:
+            tables = cursor.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;").fetchall()
+            self.log_box.appendPlainText(f"Tables: {tables}")
+        except Exception as e:
+            self.log_box.appendPlainText(f"Error fetching tables: {e}")
+
+        # Log columns for relevant tables
+        table_names = ["instruments", "symbols", "categories", "instrument_categories", "symbol_catalog"]
+        for table in table_names:
+            try:
+                columns = cursor.execute(f"PRAGMA table_info({table});").fetchall()
+                self.log_box.appendPlainText(f"Columns in {table}: {columns}")
+            except Exception as e:
+                self.log_box.appendPlainText(f"Error fetching columns for {table}: {e}")
+
+        # Log category-related data
+        queries = {
+            "instruments": "SELECT COUNT(*) total, SUM(CASE WHEN category IS NOT NULL AND TRIM(category)<>'' THEN 1 ELSE 0 END) filled FROM instruments;",
+            "symbols": "SELECT DISTINCT group_name FROM symbols WHERE group_name IS NOT NULL AND TRIM(group_name)<>'' ORDER BY group_name;",
+            "symbol_catalog": "SELECT DISTINCT path FROM symbol_catalog WHERE path IS NOT NULL AND TRIM(path)<>'' ORDER BY path;"
+        }
+        for table, query in queries.items():
+            try:
+                result = cursor.execute(query).fetchall()
+                self.log_box.appendPlainText(f"{table} query result: {result}")
+            except Exception as e:
+                self.log_box.appendPlainText(f"Error executing query for {table}: {e}")
+
+        # Log category backfill results
+        conn = sqlite3.connect(self.controller.db_path)
+        cursor = conn.cursor()
+
+        try:
+            # Log total and filled categories
+            result = cursor.execute(
+                """
+                SELECT COUNT(*) total,
+                       SUM(CASE WHEN category IS NOT NULL AND TRIM(category)<>'' THEN 1 ELSE 0 END) filled
+                FROM instruments;
+                """
+            ).fetchone()
+            self.log_box.appendPlainText(f"Category backfill results: total={result[0]}, filled={result[1]}")
+
+            # Log distinct categories
+            distinct_categories = cursor.execute(
+                """
+                SELECT DISTINCT category FROM instruments
+                WHERE category IS NOT NULL AND TRIM(category)<>''
+                ORDER BY category;
+                """
+            ).fetchall()
+            self.log_box.appendPlainText(f"Distinct categories: {distinct_categories}")
+        except Exception as e:
+            self.log_box.appendPlainText(f"Error logging category backfill results: {e}")
+        finally:
+            conn.close()
