@@ -320,7 +320,11 @@ class AnalysisPage(QWidget):
         for row in range(self.result_table.rowCount()):
             if self.result_table.item(row, 0).text() == instrument:
                 signal = result.get("signal", "NO_TRADE")
-                self.result_table.setItem(row, 6, QTableWidgetItem(signal))
+                reasons = result.get("reasons", [])
+                reason_str = ", ".join(reasons) if reasons else "N/A"
+                self.result_table.setItem(
+                    row, 6, QTableWidgetItem(f"{signal} – reason: {reason_str}")
+                )
                 break
 
     def _on_analysis_finished(self):

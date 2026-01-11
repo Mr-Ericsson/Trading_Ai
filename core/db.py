@@ -120,7 +120,7 @@ def upsert_instrument(db_path: str, row: dict):
         "updated_at",
     ]
     # Derive category from path
-    row['category'] = derive_category(row.get('path', ''))
+    row["category"] = derive_category(row.get("path", ""))
     values = [row.get(k) for k in keys]
     conn = sqlite3.connect(db_path)
     c = conn.cursor()

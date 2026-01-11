@@ -2,9 +2,17 @@
 
 # Default categories to check for each trade style
 DEFAULT_CATEGORIES_BY_STYLE = {
-    "SCALP": ["Forex", "Crypto"],
-    "DAY": ["Forex", "Indices"],
-    "SWING": ["Stocks", "Commodities"],
+    "SCALP": ["Forex", "Forex Exotics", "Commodities", "Indices", "Energy", "Crypto"],
+    "DAY": [
+        "Forex",
+        "Forex Exotics",
+        "Commodities",
+        "Indices",
+        "Energy",
+        "Soft Commodity",
+        "Crypto",
+    ],
+    "SWING": ["Commodities", "Equities", "Energy"],
 }
 
 # All available categories (should match database categories)

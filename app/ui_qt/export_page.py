@@ -31,12 +31,17 @@ from core.config import DEFAULT_CATEGORIES_BY_STYLE, ALL_CATEGORIES
 
 
 def get_field(rate, key, idx):
-    """Helper to safely extract field from MT5 rate dict/tuple."""
+    """Helper to safely extract field from MT5 rate dict/tuple/structured array."""
     if isinstance(rate, dict):
         return rate.get(key)
     elif isinstance(rate, (list, tuple)):
         try:
             return rate[idx]
+        except Exception:
+            return None
+    elif hasattr(rate, "dtype") and rate.dtype.names:
+        try:
+            return rate[key]
         except Exception:
             return None
     return None
@@ -114,35 +119,42 @@ class ExportWorker(QThread):
                 spread_now = getattr(tick, "spread", None)
 
             for rate in rates:
-                time_val = get_field(rate, "time", 0)
-                open_val = get_field(rate, "open", 1)
-                high_val = get_field(rate, "high", 2)
-                low_val = get_field(rate, "low", 3)
-                close_val = get_field(rate, "close", 4)
-                volume_val = get_field(rate, "tick_volume", 5)
-                spread_val = get_field(rate, "spread", 6)
+                # Log first rate details
+                if skipped == 0:
+                    self.log_signal.emit(
+                        f"Rate type: {type(rate)}, dtype: {getattr(rate, 'dtype', None)}, names: {getattr(rate.dtype, 'names', None)}"
+                    )
+                    self.log_signal.emit(
+                        f"rate['time']: {rate['time']}, repr: {repr(rate['time'])}"
+                    )
 
-                if None in [time_val, open_val, high_val, low_val, close_val]:
+                t_raw = int(rate["time"])
+                o = float(rate["open"])
+                h = float(rate["high"])
+                l = float(rate["low"])
+                c = float(rate["close"])
+                v = int(rate["tick_volume"]) if "tick_volume" in rate.dtype.names else 0
+
+                if None in [t_raw, o, h, l, c]:
                     skipped += 1
                     continue
 
                 if first_time is None:
-                    first_time = time_val
-                last_time = time_val
+                    first_time = t_raw
+                last_time = t_raw
 
                 candles.append(
                     {
-                        "time": int(time_val),
-                        "open": float(open_val),
-                        "high": float(high_val),
-                        "low": float(low_val),
-                        "close": float(close_val),
-                        "volume": int(volume_val) if volume_val is not None else 0,
-                        "spread": int(spread_val) if spread_val is not None else 0,
+                        "time": t_raw,
+                        "open": o,
+                        "high": h,
+                        "low": l,
+                        "close": c,
+                        "volume": v,
                     }
                 )
-                if spread_val is not None:
-                    candle_spreads.append(int(spread_val))
+                if rate["spread"] is not None:
+                    candle_spreads.append(int(rate["spread"]))
 
             mt5.shutdown()
 
@@ -362,13 +374,17 @@ class ExportPage(QWidget):
         try:
             raw_categories = list_distinct_categories(self.controller.db_path)
             self.log_box.appendPlainText(f"db_path: {self.controller.db_path}")
-            self.log_box.appendPlainText(f"distinct categories count: {len(raw_categories)}")
+            self.log_box.appendPlainText(
+                f"distinct categories count: {len(raw_categories)}"
+            )
             self.log_box.appendPlainText(f"distinct categories: {repr(raw_categories)}")
         except Exception as e:
             self.log_box.appendPlainText(f"Error fetching categories: {e}")
 
         self.categories_group = QGroupBox("Categories")
-        self.categories_group.setEnabled(True)  # Initially enabled (not single instrument)
+        self.categories_group.setEnabled(
+            True
+        )  # Initially enabled (not single instrument)
 
         categories_layout = QGridLayout()
         categories_layout.setContentsMargins(12, 8, 12, 8)
@@ -517,13 +533,21 @@ class ExportPage(QWidget):
 
         # Log table names
         try:
-            tables = cursor.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;").fetchall()
+            tables = cursor.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"
+            ).fetchall()
             self.log_box.appendPlainText(f"Tables: {tables}")
         except Exception as e:
             self.log_box.appendPlainText(f"Error fetching tables: {e}")
 
         # Log columns for relevant tables
-        table_names = ["instruments", "symbols", "categories", "instrument_categories", "symbol_catalog"]
+        table_names = [
+            "instruments",
+            "symbols",
+            "categories",
+            "instrument_categories",
+            "symbol_catalog",
+        ]
         for table in table_names:
             try:
                 columns = cursor.execute(f"PRAGMA table_info({table});").fetchall()
@@ -535,7 +559,7 @@ class ExportPage(QWidget):
         queries = {
             "instruments": "SELECT COUNT(*) total, SUM(CASE WHEN category IS NOT NULL AND TRIM(category)<>'' THEN 1 ELSE 0 END) filled FROM instruments;",
             "symbols": "SELECT DISTINCT group_name FROM symbols WHERE group_name IS NOT NULL AND TRIM(group_name)<>'' ORDER BY group_name;",
-            "symbol_catalog": "SELECT DISTINCT path FROM symbol_catalog WHERE path IS NOT NULL AND TRIM(path)<>'' ORDER BY path;"
+            "symbol_catalog": "SELECT DISTINCT path FROM symbol_catalog WHERE path IS NOT NULL AND TRIM(path)<>'' ORDER BY path;",
         }
         for table, query in queries.items():
             try:
@@ -557,7 +581,9 @@ class ExportPage(QWidget):
                 FROM instruments;
                 """
             ).fetchone()
-            self.log_box.appendPlainText(f"Category backfill results: total={result[0]}, filled={result[1]}")
+            self.log_box.appendPlainText(
+                f"Category backfill results: total={result[0]}, filled={result[1]}"
+            )
 
             # Log distinct categories
             distinct_categories = cursor.execute(
@@ -569,6 +595,8 @@ class ExportPage(QWidget):
             ).fetchall()
             self.log_box.appendPlainText(f"Distinct categories: {distinct_categories}")
         except Exception as e:
-            self.log_box.appendPlainText(f"Error logging category backfill results: {e}")
+            self.log_box.appendPlainText(
+                f"Error logging category backfill results: {e}"
+            )
         finally:
             conn.close()
