@@ -115,7 +115,8 @@ def upsert_instrument(db_path: str, row: dict):
     # Hämta nuvarande enabled-värde om symbolen redan finns
     c.execute("SELECT enabled FROM instruments WHERE symbol=?", (row["symbol"],))
     res = c.fetchone()
-    if res is not None:
+    was_existing = res is not None
+    if was_existing:
         # Symbol finns redan, behåll enabled-värdet
         row["enabled"] = res[0]
         values = [row.get(k) for k in keys]
@@ -124,8 +125,7 @@ def upsert_instrument(db_path: str, row: dict):
             INSERT INTO instruments ({','.join(keys)})
             VALUES ({','.join(['?']*len(keys))})
             ON CONFLICT(symbol) DO UPDATE SET
-            {', '.join([f'{k}=excluded.{k}' for k in keys if k not in ['symbol','enabled']])},
-            enabled=excluded.enabled
+            {', '.join([f'{k}=excluded.{k}' for k in keys if k not in ['symbol','enabled']])}
             """,
             values,
         )
@@ -142,6 +142,7 @@ def upsert_instrument(db_path: str, row: dict):
         )
     conn.commit()
     conn.close()
+    return "updated" if was_existing else "inserted"
 
 
 # Enable/disable instrument
